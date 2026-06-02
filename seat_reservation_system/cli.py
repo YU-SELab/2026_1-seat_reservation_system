@@ -57,6 +57,10 @@ def run_cli():
                     )
                 )
             elif command == "map":
+                """
+                좌석 현황을 그리드 형태로 시각화하여 출력합니다.
+                예약된 좌석은 [ X ]로, 예약 가능한 좌석은 [번호]로 표시합니다.
+                """
                 seats = sorted(store.list_seats()) 
                 print("--- 좌석 배치도 ---")
                 for i, (seat_id, name) in enumerate(seats):
