@@ -6,6 +6,7 @@ list                      - List all seats
 reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
+map                       - Show seat map
 stats                     - Show summary stats
 help                      - Show this help
 exit                      - Exit the program"""
@@ -55,6 +56,15 @@ def run_cli():
                         **stats
                     )
                 )
+            elif command == "map":
+                seats = sorted(store.list_seats()) 
+                print("--- 좌석 배치도 ---")
+                for i, (seat_id, name) in enumerate(seats):
+                    label = " X " if name else f"{seat_id:02d}"
+                    print(f"[{label}]", end=" ")
+                    if (i + 1) % 5 == 0: 
+                        print()
+                print("\n")
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:
