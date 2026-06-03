@@ -33,6 +33,7 @@ def run_cli():
             continue
         try:
             if command == "list":
+                # 구역 인자가 있으면 대문자로 통일해서 필터링 (예: list a -> A구역)
                 zone = args[0].upper() if args else None
                 for seat_id, name in store.list_seats(zone):
                     _print_seat(seat_id, name, store.zone_of(seat_id))
@@ -56,6 +57,7 @@ def run_cli():
                         **stats
                     )
                 )
+                # 전체 통계 아래에 구역별 통계를 구역 이름순으로 출력
                 for zone, zone_stats in sorted(store.zone_stats().items()):
                     print(
                         "Zone {zone} - Total: {total}, Reserved: {reserved}, "
@@ -68,6 +70,7 @@ def run_cli():
 
 
 def _print_seat(seat_id, name, zone=None):
+    # 구역이 있으면 "Seat 3 [A]: ..." 형식으로 구역을 함께 표시
     label = f"reserved by {name}" if name else "available"
     seat = f"Seat {seat_id} [{zone}]" if zone else f"Seat {seat_id}"
     print(f"{seat}: {label}")
