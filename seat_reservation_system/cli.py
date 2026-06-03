@@ -8,8 +8,8 @@ cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
 help                      - Show this help
-exit                      - Exit the program"""
-
+exit                      - Exit the program
+popular                   - Show popular seats TOP 3"""
 
 def run_cli():
     store = SeatStore(SEAT_IDS)
@@ -55,9 +55,19 @@ def run_cli():
                         **stats
                     )
                 )
+            elif command == "popular":
+                   popular_seats = store.popular_seats()
+
+                 if not popular_seats:
+                     print("No reservation history yet.")
+           else:
+                    print("Popular seats TOP 3")
+
+                for rank, (seat_id, count) in enumerate(popular_seats, start=1):
+            print(f"{rank}. Seat {seat_id}: {count} time(s)")
             else:
                 print("Unknown command. Type 'help' for commands.")
-        except ValueError as exc:
+             except ValueError as exc:
             print(f"Error: {exc}")
 
 

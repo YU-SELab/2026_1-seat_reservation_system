@@ -1,6 +1,7 @@
 class SeatStore:
     def __init__(self, seat_ids):
         self._seats = {seat_id: None for seat_id in seat_ids}
+        self._reservation_counts = {seat_id: 0 for seat_id in seat_ids}
 
     def list_seats(self):
         return self._seats.items()
@@ -10,6 +11,7 @@ class SeatStore:
         if current is not None:
             raise ValueError("Seat is already reserved.")
         self._seats[seat_id] = name
+        self._reservation_counts[seat_id] += 1
         return seat_id, name
 
     def cancel(self, seat_id, name=None):
@@ -33,3 +35,16 @@ class SeatStore:
         if seat_id not in self._seats:
             raise ValueError("Seat does not exist.")
         return self._seats[seat_id]
+
+    def popular_seats(self, limit=3):
+    sorted_seats = sorted(
+        self._reservation_counts.items(),
+        key=lambda item: item[1],
+        reverse=True
+    )
+
+    return [
+        (seat_id, count)
+        for seat_id, count in sorted_seats[:limit]
+        if count > 0
+    ]
