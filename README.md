@@ -27,10 +27,11 @@ flowchart LR
 ## ✨ Features
 
 - 전체 좌석 목록 조회
+- A/B/C 좌석 구역 관리 및 구역별 좌석 조회
 - 좌석 예약
 - 예약 취소
 - 특정 좌석 상태 확인
-- 예약 통계 조회
+- 예약 통계 조회 (전체 및 구역별)
 - 인메모리 기반 좌석 관리
 
 ## 🚀 Quick Start
@@ -45,6 +46,7 @@ python -m seat_reservation_system.main
 
 ```text
 seat> list
+seat> list A
 seat> reserve 3 Alex
 seat> status 3
 seat> cancel 3 Alex
@@ -55,11 +57,11 @@ seat> stats
 
 | Command                    | Description                         |
 | -------------------------- | ----------------------------------- |
-| `list`                     | 전체 좌석 목록을 조회합니다.        |
+| `list [zone]`              | 전체 좌석 또는 특정 구역(A/B/C)의 좌석 목록을 조회합니다. |
 | `reserve <seat_id> <name>` | 특정 좌석을 예약합니다.             |
 | `cancel <seat_id> [name]`  | 특정 좌석의 예약을 취소합니다.      |
 | `status <seat_id>`         | 특정 좌석의 예약 상태를 확인합니다. |
-| `stats`                    | 전체 좌석 예약 통계를 확인합니다.   |
+| `stats`                    | 전체 및 구역별 좌석 예약 통계를 확인합니다. |
 | `help`                     | 사용 가능한 명령어를 출력합니다.    |
 | `exit`                     | 프로그램을 종료합니다.              |
 
@@ -87,7 +89,6 @@ seat_reservation_system/
 Seat Reservation System CLI는 기본적인 좌석 예약 흐름을 구현한 상태입니다.  
 더 실제 예약 시스템에 가까운 구조로 발전하기 위해 다음 기능들이 필요합니다.
 
-- A/B/C 구역 같은 좌석 구역 관리
 - VIP석, 일반석 같은 좌석 등급
 - 좌석 등급별 가격 계산
 - 예약자 이름 검색
@@ -106,7 +107,6 @@ Seat Reservation System CLI는 기본적인 좌석 예약 흐름을 구현한 �
 
 특히 아래 작업에 대한 기여가 필요합니다.
 
-- 🪑 좌석 구역 기능 추가
 - 🎫 좌석 등급과 가격 계산 구현
 - 🔎 예약자 이름 검색 기능 추가
 - 💾 예약 내역 CSV/JSON 저장
