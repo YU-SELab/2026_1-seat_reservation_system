@@ -5,6 +5,7 @@ HELP_TEXT = """Commands:
 list                      - List all seats
 reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
+clear <name>              - Cancel all reservations by name
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
 help                      - Show this help
@@ -48,6 +49,13 @@ def run_cli():
                 _require_args(command, args, 1)
                 seat_id, name = store.status(int(args[0]))
                 _print_seat(seat_id, name)
+            elif command == "clear":
+                _require_args(command, args, 1)  # 이름 인자가 반드시 필요함
+                # store에서 이름으로 일괄 취소 진행 및 취소된 좌석 목록 반환
+                cleared = store.clear_by_name(args[0])
+                for seat_id in cleared:
+                    _print_seat(seat_id, None)
+                print(f"{len(cleared)} seat(s) cleared for '{args[0]}'.")
             elif command == "stats":
                 stats = store.stats()
                 print(
