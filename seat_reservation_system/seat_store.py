@@ -16,11 +16,11 @@ class SeatStore:
     # 파일 저장
     def save_file(self):
         with open(self.file_path, "w", encoding="utf-8") as f:
-            json.dump(self._seats, f)
-            
+            json.dump(self._seats, f, ensure_ascii=False, indent='\t')
+
     # 파일 불러오기
     def load_file(self):
-        with open(self.file_path, "r", encoding='utf-8') as f:
+        with open(self.file_path, "r", encoding="utf-8") as f:
             data = json.load(f)
             self._seats = {int(k) : v for k, v in data.items()}
 
