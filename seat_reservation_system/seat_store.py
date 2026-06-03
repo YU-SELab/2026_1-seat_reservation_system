@@ -33,3 +33,18 @@ class SeatStore:
         if seat_id not in self._seats:
             raise ValueError("Seat does not exist.")
         return self._seats[seat_id]
+
+    def get_grade_info(self, seat_id):
+       
+        total_seats = len(self._seats)
+        
+        ratio = seat_id / total_seats
+        # 비율에 따른 등급 분배 (VIP 25% / R 25% / S 25% / A 25%)
+        if ratio <= 0.25:
+            return "VIP", 150000
+        elif ratio <= 0.50:
+            return "R", 120000
+        elif ratio <= 0.75:
+            return "S", 90000
+        else:
+            return "A", 60000
