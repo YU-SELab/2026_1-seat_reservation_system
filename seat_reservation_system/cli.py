@@ -33,8 +33,10 @@ def run_cli():
             continue
         try:
             if command == "list":
-                for seat_id, name in store.list_seats():
-                    _print_seat(seat_id, name)
+                #list 입력 시 좌석 번호, 등급, 가격 표시하도록 수정
+                for seat_id, info in store.list_seats():
+                    display_id = f"{seat_id} [{info['grade']}석 | {info['price']:,}원]"
+                    _print_seat(display_id, info['name'])
             elif command == "reserve":
                 _require_args(command, args, 2)
                 seat_id, name = store.reserve(int(args[0]), args[1])
