@@ -5,6 +5,7 @@ HELP_TEXT = """Commands:
 list                      - List all seats
 reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
+wait <seat_id> <name>     - Add to waitlist
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
 help                      - Show this help
@@ -33,8 +34,8 @@ def run_cli():
             continue
         try:
             if command == "list":
-                for seat_id, name in store.list_seats():
-                    _print_seat(seat_id, name)
+                for seat_id, name, waitlist in store.list_seats():
+                    _print_seat(seat_id, name, waitlist)
             elif command == "reserve":
                 _require_args(command, args, 2)
                 seat_id, name = store.reserve(int(args[0]), args[1])
@@ -42,12 +43,16 @@ def run_cli():
             elif command == "cancel":
                 _require_args(command, args, 1)
                 name = args[1] if len(args) > 1 else None
-                seat_id, name = store.cancel(int(args[0]), name)
-                _print_seat(seat_id, name)
+                seat_id, name, waitlist = store.cancel(int(args[0]), name)
+                _print_seat(seat_id, name, waitlist)
+            elif command == "wait":
+                _require_args(command, args, 2)
+                seat_id, name = store.wait(int(args[0]), args[1])
+                print(f"Seat {seat_id}: {name} added to waitlist.")
             elif command == "status":
                 _require_args(command, args, 1)
-                seat_id, name = store.status(int(args[0]))
-                _print_seat(seat_id, name)
+                seat_id, name, waitlist = store.status(int(args[0]))
+                _print_seat(seat_id, name, waitlist)
             elif command == "stats":
                 stats = store.stats()
                 print(
@@ -61,9 +66,12 @@ def run_cli():
             print(f"Error: {exc}")
 
 
-def _print_seat(seat_id, name):
+def _print_seat(seat_id, name, waitlist=None):
     label = f"reserved by {name}" if name else "available"
-    print(f"Seat {seat_id}: {label}")
+    waitlist_label = ""
+    if waitlist:
+        waitlist_label = f" | waitlist: {', '.join(waitlist)}"
+    print(f"Seat {seat_id}: {label}{waitlist_label}")
 
 
 def _require_args(command, args, count):
