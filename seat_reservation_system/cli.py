@@ -34,20 +34,20 @@ def run_cli():
         try:
             if command == "list":
                 for seat_id, name in store.list_seats():
-                    _print_seat(seat_id, name)
+                    _print_seat(seat_id, name,store)
             elif command == "reserve":
                 _require_args(command, args, 2)
                 seat_id, name = store.reserve(int(args[0]), args[1])
-                _print_seat(seat_id, name)
+                _print_seat(seat_id, name,store)
             elif command == "cancel":
                 _require_args(command, args, 1)
                 name = args[1] if len(args) > 1 else None
                 seat_id, name = store.cancel(int(args[0]), name)
-                _print_seat(seat_id, name)
+                _print_seat(seat_id, name,store)
             elif command == "status":
                 _require_args(command, args, 1)
                 seat_id, name = store.status(int(args[0]))
-                _print_seat(seat_id, name)
+                _print_seat(seat_id, name,store)
             elif command == "stats":
                 stats = store.stats()
                 print(
@@ -60,10 +60,16 @@ def run_cli():
         except ValueError as exc:
             print(f"Error: {exc}")
 
-
-def _print_seat(seat_id, name):
+#store 인자 하나 추가 좌석 등급 나타내기 
+def _print_seat(seat_id, name,store):
+    grade, price = store.get_grade_info(seat_id)
     label = f"reserved by {name}" if name else "available"
-    print(f"Seat {seat_id}: {label}")
+
+    print(f"Seat Num : {seat_id}")
+    print(f"Status : {label}")
+    print()
+    print(f"Grade  : {grade}")
+    print(f"Price  : {price:,}원")
 
 
 def _require_args(command, args, count):
