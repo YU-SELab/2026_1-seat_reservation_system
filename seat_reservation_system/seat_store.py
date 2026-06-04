@@ -11,6 +11,17 @@ class SeatStore:
             raise ValueError("Seat is already reserved.")
         self._seats[seat_id] = name
         return seat_id, name
+    
+    def reserve_multiple(self, seat_ids, name):
+        for seat_id in seat_ids:
+            current = self._get(seat_id)
+            if current is not None:
+                raise ValueError(f"Seat {seat_id} is already reserved. Transaction cancelled.")
+
+        for seat_id in seat_ids:
+            self._seats[seat_id] = name
+            
+        return seat_ids, name
 
     def cancel(self, seat_id, name=None):
         current = self._get(seat_id)
@@ -23,6 +34,15 @@ class SeatStore:
 
     def status(self, seat_id):
         return seat_id, self._get(seat_id)
+
+    def find_by_name(self, name):
+        found = []
+        search_target = name.lower()
+        for seat_id, reserved_name in self._seats.items():
+            # 좌석이 예약되어 있고, 예약자 이름에 검색어가 포함되어 있는지 확인
+            if reserved_name and search_target in reserved_name.lower():
+                found.append((seat_id, reserved_name))
+        return found
 
     def stats(self):
         reserved = sum(1 for name in self._seats.values() if name)
