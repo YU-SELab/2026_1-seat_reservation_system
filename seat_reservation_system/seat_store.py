@@ -33,3 +33,9 @@ class SeatStore:
         if seat_id not in self._seats:
             raise ValueError("Seat does not exist.")
         return self._seats[seat_id]
+
+    def find_reservations_by_name(self, name):
+        # 예약자가 None인 경우(빈 좌석)를 제외하고 이름에 검색어가 포함된 경우만 필터링
+        return [(seat_id, reserved_name) 
+                for seat_id, reserved_name in self._seats.items() 
+                if reserved_name is not None and name in reserved_name]
