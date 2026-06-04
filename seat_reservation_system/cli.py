@@ -1,9 +1,12 @@
-from seat_reservation_system.seat_store import SeatStore
+﻿from seat_reservation_system.seat_store import SeatStore
 from seat_reservation_system.seats import SEAT_IDS
 
+
+#랜덤 자리 배정 도움말 추가
 HELP_TEXT = """Commands:
 list                      - List all seats
 reserve <seat_id> <name>  - Reserve a seat
+random <name>             - Reserve a random seat 
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
@@ -55,6 +58,12 @@ def run_cli():
                         **stats
                     )
                 )
+            #랜덤 자리 배정 command 추가
+            elif command == "random":
+                _require_args(command, args, 1)
+                seat_id, name = store.random_reserve(args[0])
+                _print_seat(seat_id, name)
+            
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:

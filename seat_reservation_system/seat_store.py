@@ -1,3 +1,5 @@
+﻿import random #랜덤 자리 배정을 위한 import random
+
 class SeatStore:
     def __init__(self, seat_ids):
         self._seats = {seat_id: None for seat_id in seat_ids}
@@ -11,6 +13,12 @@ class SeatStore:
             raise ValueError("Seat is already reserved.")
         self._seats[seat_id] = name
         return seat_id, name
+
+    #랜덤 자리 배정 추가
+    def random_reserve(self,name):
+        available = [sid for sid, n in self._seats.items() if n is None]
+        seat_id = random.choice(available)
+        return self.reserve(seat_id, name)
 
     def cancel(self, seat_id, name=None):
         current = self._get(seat_id)
