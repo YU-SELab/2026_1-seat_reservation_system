@@ -7,6 +7,7 @@ reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
+search <name>             - Find reservations by name
 help                      - Show this help
 exit                      - Exit the program"""
 
@@ -55,6 +56,18 @@ def run_cli():
                         **stats
                     )
                 )
+            elif command == "search":
+                _require_args(command, args, 1)
+                search_term = args[0]
+                results = store.find_reservations_by_name(search_term)
+                
+                print(f"--- 검색 결과: '{search_term}' (총 {len(results)}건) ---")
+                if not results:
+                    print("찾으시는 예약 정보가 없습니다.")
+                else:
+                    for seat_id, name in results:
+                        print(f"좌석 {seat_id}번: {name}님 예약 완료")
+                print("-" * 30)
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:
