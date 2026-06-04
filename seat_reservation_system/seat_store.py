@@ -1,3 +1,6 @@
+import json
+
+
 class SeatStore:
     def __init__(self, seat_ids):
         self._seats = {seat_id: None for seat_id in seat_ids}
@@ -33,3 +36,12 @@ class SeatStore:
         if seat_id not in self._seats:
             raise ValueError("Seat does not exist.")
         return self._seats[seat_id]
+    
+    def export_to_json(self, file_path):
+        """현재 좌석 상태를 JSON 파일로 저장합니다."""
+        try:
+            with open(file_path, 'w', encoding='utf-8') as f:
+                json.dump(self._seats, f, ensure_ascii=False, indent=4)
+            return True
+        except Exception as e:
+            raise IOError(f"파일 저장 중 오류가 발생했습니다: {e}")
