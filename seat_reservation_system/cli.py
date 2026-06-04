@@ -41,6 +41,7 @@ def run_cli():
                 seat_id, name = store.reserve(int(args[0]), args[1])
                 _print_seat(seat_id, name)
             elif command == "rename":
+                # 예약자 이름 변경 명령어를 처리한다.
                 _require_args(command, args, 2)
                 seat_id, name = store.rename(int(args[0]), args[1])
                 _print_seat(seat_id, name)
