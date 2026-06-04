@@ -12,6 +12,13 @@ class SeatStore:
         self._seats[seat_id] = name
         return seat_id, name
 
+    def rename(self, seat_id, name):
+        current = self._get(seat_id)
+        if current is None:
+            raise ValueError("Seat is not reserved.")
+        self._seats[seat_id] = name
+        return seat_id, name
+
     def cancel(self, seat_id, name=None):
         current = self._get(seat_id)
         if current is None:

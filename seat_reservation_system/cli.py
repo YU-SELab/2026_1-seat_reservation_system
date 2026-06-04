@@ -4,6 +4,7 @@ from seat_reservation_system.seats import SEAT_IDS
 HELP_TEXT = """Commands:
 list                      - List all seats
 reserve <seat_id> <name>  - Reserve a seat
+rename <seat_id> <name>   - Change reservation name
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
@@ -38,6 +39,10 @@ def run_cli():
             elif command == "reserve":
                 _require_args(command, args, 2)
                 seat_id, name = store.reserve(int(args[0]), args[1])
+                _print_seat(seat_id, name)
+            elif command == "rename":
+                _require_args(command, args, 2)
+                seat_id, name = store.rename(int(args[0]), args[1])
                 _print_seat(seat_id, name)
             elif command == "cancel":
                 _require_args(command, args, 1)

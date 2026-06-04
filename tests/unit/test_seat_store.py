@@ -13,6 +13,14 @@ def test_reserve_and_cancel_flow():
     assert (seat_id, name) == (1, None)
 
 
+def test_rename_changes_reservation_name():
+    store = SeatStore([1])
+    store.reserve(1, "Alex")
+
+    assert store.rename(1, "Mina") == (1, "Mina")
+    assert store.status(1) == (1, "Mina")
+
+
 def test_stats_counts_reserved_and_available():
     store = SeatStore([1, 2, 3])
     store.reserve(2, "Mina")
