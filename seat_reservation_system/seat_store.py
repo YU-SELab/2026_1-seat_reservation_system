@@ -12,6 +12,14 @@ class SeatStore:
         self._seats[seat_id] = name
         return seat_id, name
 
+    def rename(self, seat_id, name):
+        # 예약된 좌석의 좌석 번호는 유지하고 예약자 이름만 변경한다.
+        current = self._get(seat_id)
+        if current is None:
+            raise ValueError("Seat is not reserved.")
+        self._seats[seat_id] = name
+        return seat_id, name
+
     def cancel(self, seat_id, name=None):
         current = self._get(seat_id)
         if current is None:
