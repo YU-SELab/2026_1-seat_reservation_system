@@ -60,6 +60,7 @@ seat> stats
 | `cancel <seat_id> [name]`  | 특정 좌석의 예약을 취소합니다.      |
 | `status <seat_id>`         | 특정 좌석의 예약 상태를 확인합니다. |
 | `stats`                    | 전체 좌석 예약 통계를 확인합니다.   |
+| `switch <name>`            | 예약 좌석을 변경합니다.             |
 | `help`                     | 사용 가능한 명령어를 출력합니다.    |
 | `exit`                     | 프로그램을 종료합니다.              |
 
