@@ -5,7 +5,7 @@ HELP_TEXT = """Commands:
 list                      - List all seats
 reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
-status <seat_id>          - Show seat status
+status <seat_id>          - Show seat status and reservation time
 stats                     - Show summary stats
 help                      - Show this help
 exit                      - Exit the program"""
@@ -34,20 +34,20 @@ def run_cli():
         try:
             if command == "list":
                 for seat_id, name in store.list_seats():
-                    _print_seat(seat_id, name)
+                    _print_seat(seat_id, name, store.reserved_at(seat_id))
             elif command == "reserve":
                 _require_args(command, args, 2)
                 seat_id, name = store.reserve(int(args[0]), args[1])
-                _print_seat(seat_id, name)
+                _print_seat(seat_id, name, store.reserved_at(seat_id))
             elif command == "cancel":
                 _require_args(command, args, 1)
                 name = args[1] if len(args) > 1 else None
                 seat_id, name = store.cancel(int(args[0]), name)
-                _print_seat(seat_id, name)
+                _print_seat(seat_id, name, store.reserved_at(seat_id))
             elif command == "status":
                 _require_args(command, args, 1)
                 seat_id, name = store.status(int(args[0]))
-                _print_seat(seat_id, name)
+                _print_seat(seat_id, name, store.reserved_at(seat_id))
             elif command == "stats":
                 stats = store.stats()
                 print(
@@ -61,8 +61,14 @@ def run_cli():
             print(f"Error: {exc}")
 
 
-def _print_seat(seat_id, name):
-    label = f"reserved by {name}" if name else "available"
+def _print_seat(seat_id, name, reserved_at=None):
+    if name:
+        label = f"reserved by {name}"
+        # 예약 시간이 있으면 기존 좌석 상태 문구 뒤에 함께 표시한다.
+        if reserved_at:
+            label += f" at {reserved_at}"
+    else:
+        label = "available"
     print(f"Seat {seat_id}: {label}")
 
 
