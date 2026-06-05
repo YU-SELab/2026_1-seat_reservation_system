@@ -1,12 +1,14 @@
 from seat_reservation_system.seat_store import SeatStore
 from seat_reservation_system.seats import SEAT_IDS
 
+#사용자가 메뉴를 볼 수 있도록 HELP_TEXT에 clear 설명 등록
 HELP_TEXT = """Commands:
-list                      - List all seats
+list                - List all seats
 reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
+clear                     - Clear all reservations (New)
 help                      - Show this help
 exit                      - Exit the program"""
 
@@ -55,6 +57,10 @@ def run_cli():
                         **stats
                     )
                 )
+            #사용자가 'clear'를 입력했을 때 작동할 분기문 추가
+            elif command == "clear":
+                store.clear()  # 엔진(store)의 clear 메서드 호출
+                print("All reservations have been successfully cleared.")
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:
