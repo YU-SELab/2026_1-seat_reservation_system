@@ -97,12 +97,20 @@ pytest -q
 ## 📁 Project Structure
 
 ```text
-seat_reservation_system/
-├─ cli.py       # CLI 루프 및 명령 처리
-├─ seat_store.py      # 좌석 저장소 및 예약 로직
-├─ seats.py     # 기본 좌석 템플릿
-├─ main.py      # 실행 진입점
-└─ __main__.py  # python -m 실행 진입점
+2026_1-seat_reservation_system/
+├─ seat_reservation_system/
+│  ├─ cli.py         # CLI 루프 및 명령 처리
+│  ├─ seat_store.py  # 좌석 저장소 및 예약 로직
+│  ├─ seats.py       # 기본 좌석 템플릿
+│  ├─ main.py        # 실행 진입점
+│  └─ __main__.py    # python -m 실행 진입점
+├─ tests/
+│  ├─ conftest.py    # 공통 테스트 픽스처
+│  ├─ pytest.ini     # pytest 설정
+│  └─ unit/
+│     └─ test_seat_store.py  # SeatStore 단위 테스트
+├─ pyproject.toml    # 프로젝트 메타데이터 및 의존성
+└─ uv.lock           # 의존성 잠금 파일 (uv)
 ```
 
 ## 🗺️ Roadmap
