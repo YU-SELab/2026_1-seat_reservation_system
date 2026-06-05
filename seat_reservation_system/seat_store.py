@@ -78,7 +78,7 @@ class SeatStore:
                 try:
                     seat_id = int(i)  # "1" -> 1 변환
                 except ValueError:
-                    seat_id = j       # 변환 실패 시 문자열 키 유지
+                    seat_id = i       # 변환 실패 시 문자열 키 유지
 
                 #id가 실제로 존재할 때만 좌석 넣기
                 if seat_id in self._seats:
