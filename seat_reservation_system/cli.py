@@ -7,6 +7,7 @@ reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
+name-stats                - Show reservation count by name
 help                      - Show this help
 exit                      - Exit the program"""
 
@@ -55,6 +56,14 @@ def run_cli():
                         **stats
                     )
                 )
+            elif command == "name-stats":
+                # 예약자별 예약 수 조회 명령어를 처리한다.
+                name_stats = store.name_stats()
+                if not name_stats:
+                    print("No reservations yet.")
+                else:
+                    for name, count in name_stats.items():
+                        print(f"{name}: {count} seat(s)")
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:

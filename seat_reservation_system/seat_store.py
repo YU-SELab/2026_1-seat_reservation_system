@@ -29,6 +29,14 @@ class SeatStore:
         total = len(self._seats)
         return {"total": total, "reserved": reserved, "available": total - reserved}
 
+    def name_stats(self):
+        # 예약자 이름별로 예약된 좌석 수를 집계한다.
+        counts = {}
+        for name in self._seats.values():
+            if name:
+                counts[name] = counts.get(name, 0) + 1
+        return counts
+
     def _get(self, seat_id):
         if seat_id not in self._seats:
             raise ValueError("Seat does not exist.")

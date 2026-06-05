@@ -17,3 +17,12 @@ def test_stats_counts_reserved_and_available():
     store = SeatStore([1, 2, 3])
     store.reserve(2, "Mina")
     assert store.stats() == {"total": 3, "reserved": 1, "available": 2}
+
+
+def test_name_stats_counts_reservations_by_name():
+    store = SeatStore([1, 2, 3])
+    store.reserve(1, "Alex")
+    store.reserve(2, "Alex")
+    store.reserve(3, "Mina")
+
+    assert store.name_stats() == {"Alex": 2, "Mina": 1}
