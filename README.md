@@ -41,27 +41,50 @@ flowchart LR
 python -m seat_reservation_system.main
 ```
 
-실행 후 `seat>` 프롬프트에서 명령어를 입력합니다.
+실행 후 `seat>` 프롬프트에서 명령어를 입력합니다.  
+좌석 번호는 `1`부터 `20`까지 사용할 수 있습니다.
 
 ```text
-seat> list
 seat> reserve 3 Alex
+Seat 3: reserved by Alex
 seat> status 3
-seat> cancel 3 Alex
+Seat 3: reserved by Alex
 seat> stats
+Total: 20, Reserved: 1, Available: 19
+seat> cancel 3 Alex
+Seat 3: available
 ```
 
 ## 🧭 Commands
 
-| Command                    | Description                         |
-| -------------------------- | ----------------------------------- |
-| `list`                     | 전체 좌석 목록을 조회합니다.        |
-| `reserve <seat_id> <name>` | 특정 좌석을 예약합니다.             |
-| `cancel <seat_id> [name]`  | 특정 좌석의 예약을 취소합니다.      |
-| `status <seat_id>`         | 특정 좌석의 예약 상태를 확인합니다. |
-| `stats`                    | 전체 좌석 예약 통계를 확인합니다.   |
-| `help`                     | 사용 가능한 명령어를 출력합니다.    |
-| `exit`                     | 프로그램을 종료합니다.              |
+`seat_id`는 `1`부터 `20`까지의 정수입니다. 존재하지 않는 좌석 번호를 사용하면 오류가 발생합니다.
+
+| Command                    | Description                                                                    |
+| -------------------------- | ------------------------------------------------------------------------------ |
+| `list`                     | 전체 좌석 목록과 각 좌석의 예약 상태를 조회합니다.                            |
+| `reserve <seat_id> <name>` | 특정 좌석을 예약합니다. 이미 예약된 좌석이면 오류가 발생합니다.               |
+| `cancel <seat_id> [name]`  | 특정 좌석의 예약을 취소합니다. 이름을 지정하면 예약자와 일치할 때만 취소됩니다. |
+| `status <seat_id>`         | 특정 좌석의 예약 상태를 확인합니다.                                           |
+| `stats`                    | 전체 좌석의 예약/잔여 통계를 확인합니다.                                      |
+| `help`                     | 사용 가능한 명령어를 출력합니다.                                              |
+| `exit` / `quit`            | 프로그램을 종료합니다.                                                        |
+
+> 💡 `cancel`에서 이름은 선택 사항입니다. 이름 없이 `cancel 3`만 입력하면 예약자 확인 없이 취소됩니다.
+
+### ⚠️ 오류 메시지
+
+명령 실행 중 다음과 같은 상황에서는 `Error:` 메시지가 출력됩니다.
+
+```text
+seat> reserve 3 Bob
+Error: Seat is already reserved.
+seat> cancel 3 Carol
+Error: Name does not match the reservation.
+seat> status 99
+Error: Seat does not exist.
+seat> reserve 3
+Error: Usage: reserve requires 2 argument(s).
+```
 
 ## ✅ Test
 
@@ -74,12 +97,20 @@ pytest -q
 ## 📁 Project Structure
 
 ```text
-seat_reservation_system/
-├─ cli.py       # CLI 루프 및 명령 처리
-├─ seat_store.py      # 좌석 저장소 및 예약 로직
-├─ seats.py     # 기본 좌석 템플릿
-├─ main.py      # 실행 진입점
-└─ __main__.py  # python -m 실행 진입점
+2026_1-seat_reservation_system/
+├─ seat_reservation_system/
+│  ├─ cli.py         # CLI 루프 및 명령 처리
+│  ├─ seat_store.py  # 좌석 저장소 및 예약 로직
+│  ├─ seats.py       # 기본 좌석 템플릿
+│  ├─ main.py        # 실행 진입점
+│  └─ __main__.py    # python -m 실행 진입점
+├─ tests/
+│  ├─ conftest.py    # 공통 테스트 픽스처
+│  ├─ pytest.ini     # pytest 설정
+│  └─ unit/
+│     └─ test_seat_store.py  # SeatStore 단위 테스트
+├─ pyproject.toml    # 프로젝트 메타데이터 및 의존성
+└─ uv.lock           # 의존성 잠금 파일 (uv)
 ```
 
 ## 🗺️ Roadmap
