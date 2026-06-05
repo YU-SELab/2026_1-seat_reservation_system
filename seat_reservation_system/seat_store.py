@@ -29,6 +29,9 @@ class SeatStore:
         total = len(self._seats)
         return {"total": total, "reserved": reserved, "available": total - reserved}
 
+    def search(self, name):
+        return [seat_id for seat_id, reserved in self._seats.items() if reserved == name]
+
     def _get(self, seat_id):
         if seat_id not in self._seats:
             raise ValueError("Seat does not exist.")
