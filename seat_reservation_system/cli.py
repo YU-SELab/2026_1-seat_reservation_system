@@ -66,7 +66,7 @@ def run_cli():
                 if not results:
                     print(f"'{search_name}' 이름으로 예약된 좌석이 없습니다.")
                 else:
-                    print(f"\n--- 🔍 '{search_name}' 님의 예약 조회 결과 -------")
+                    print(f"\n-----'{search_name}' 님의 예약 조회 결과 -----")
                     for seat in results:
                         print(f"좌석 번호: {seat['seat_id']}번 ({seat['grade']}석)")
                     print("---------------------------------------\n")

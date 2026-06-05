@@ -23,7 +23,7 @@ class SeatStore:
         current = self._get(seat_id)
         if current is not None:
             raise ValueError("Seat is already reserved.")
-        self._seats[seat_id]["name"] = name # 예약 시 이름 변경하도록 변경
+        self._seats[seat_id]["name"] = name # 예약 시 이름만 변경하도록 변경
         return seat_id, name
 
     def cancel(self, seat_id, name=None):
@@ -32,7 +32,7 @@ class SeatStore:
             raise ValueError("Seat is not reserved.")
         if name and current != name:
             raise ValueError("Name does not match the reservation.")
-        self._seats[seat_id]["name"] = None
+        self._seats[seat_id]["name"] = None # 취소 시 이름만 변경하도록 변경
         return seat_id, None
 
     def status(self, seat_id):
