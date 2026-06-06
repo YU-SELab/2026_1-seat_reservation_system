@@ -29,6 +29,14 @@ class SeatStore:
         seat = self._get_seat_obj(seat_id)
         return seat_id, seat.reserved_by
     
+    # 예약자 이름으로 좌석 찾기
+    def find_by_name(self, name):
+        return [
+            (s.seat_id, s.reserved_by)
+            for s in self._seats.values()
+            if s.reserved_by == name
+        ]
+    
     # 전체 좌석수, 예약된 좌석 수, 이용 가능한 좌석 수 반환 
     def stats(self):
         reserved = sum(1 for s in self._seats.values() if s.is_reserved)

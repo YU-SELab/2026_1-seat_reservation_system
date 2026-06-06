@@ -4,8 +4,9 @@ from seat_reservation_system.seats import Seat
 HELP_TEXT = """Commands:
 list                      - List all seats
 reserve <seat_id> <name>  - Reserve a seat
-cancel <seat_id> [name]   - Cancel a reservation
+cancel <seat_id> <name>   - Cancel a reservation
 status <seat_id>          - Show seat status
+find <name>               - Find seats reserved by name
 stats                     - Show summary stats
 help                      - Show this help
 exit                      - Exit the program"""
@@ -40,14 +41,23 @@ def run_cli():
                 seat_id, name = store.reserve(int(args[0]), args[1])
                 _print_seat(seat_id, name)
             elif command == "cancel":
-                _require_args(command, args, 1)
-                name = args[1] if len(args) > 1 else None
-                seat_id, name = store.cancel(int(args[0]), name)
+                _require_args(command, args, 2)
+                seat_id, name = store.cancel(int(args[0]), args[1])
                 _print_seat(seat_id, name)
             elif command == "status":
                 _require_args(command, args, 1)
                 seat_id, name = store.status(int(args[0]))
                 _print_seat(seat_id, name)
+            elif command == "find":
+                _require_args(command, args, 1)
+                results = store.find_by_name(args[0])
+
+                if not results:
+                    print(f"No reservation found for {args[0]}.")
+                else:
+                    for seat_id, name in results:
+                        _print_seat(seat_id, name)
+
             elif command == "stats":
                 stats = store.stats()
                 print(
