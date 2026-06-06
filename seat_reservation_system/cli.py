@@ -1,3 +1,4 @@
+import os 
 from seat_reservation_system.seat_store import SeatStore
 from seat_reservation_system.seats import SEAT_IDS
 
@@ -12,7 +13,11 @@ exit                      - Exit the program"""
 
 
 def run_cli():
-    store = SeatStore(SEAT_IDS)
+    current_dir = os.path.dirname(__file__)
+    save_file = os.path.join(current_dir, "reservations.json")
+    
+    store = SeatStore(SEAT_IDS, save_file)
+
     print("Seat Reservation System CLI")
     print("Type 'help' to see available commands.")
     while True:

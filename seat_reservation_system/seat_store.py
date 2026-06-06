@@ -1,6 +1,25 @@
+import json
+import os
+
 class SeatStore:
-    def __init__(self, seat_ids):
-        self._seats = {seat_id: None for seat_id in seat_ids}
+    def __init__(self, seat_ids, filename=None):
+        self.filename = filename
+
+        if self.filename and os.path.exists(self.filename):
+            with open(self.filename, "r", encoding="utf-8") as f:
+                loaded_data = json.load(f)
+                self._seats = {int(seat_id): name for seat_id, name in loaded_data.items()}
+    
+        else:
+            self._seats = {seat_id: None for seat_id in seat_ids}
+    
+    def _save_to_file(self):
+        if not self.filename:
+            return
+        
+        with open(self.filename, "w", encoding="utf-8") as f:
+            json.dump(self._seats, f, ensure_ascii=False, indent=4)
+
 
     def list_seats(self):
         return self._seats.items()
@@ -10,6 +29,9 @@ class SeatStore:
         if current is not None:
             raise ValueError("Seat is already reserved.")
         self._seats[seat_id] = name
+
+        self._save_to_file()
+
         return seat_id, name
 
     def cancel(self, seat_id, name=None):
@@ -19,6 +41,9 @@ class SeatStore:
         if name and current != name:
             raise ValueError("Name does not match the reservation.")
         self._seats[seat_id] = None
+
+        self._save_to_file()
+        
         return seat_id, None
 
     def status(self, seat_id):
