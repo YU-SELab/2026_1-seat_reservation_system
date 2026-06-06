@@ -7,6 +7,8 @@ reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
+undo                      - Undo the last reserve/cancel
+redo                      - Redo the last undone action
 help                      - Show this help
 exit                      - Exit the program"""
 
@@ -55,6 +57,14 @@ def run_cli():
                         **stats
                     )
                 )
+            elif command == "undo":
+                seat_id, name = store.undo()
+                print("Undone:")
+                _print_seat(seat_id, name)
+            elif command == "redo":
+                seat_id, name = store.redo()
+                print("Redone:")
+                _print_seat(seat_id, name)
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:
