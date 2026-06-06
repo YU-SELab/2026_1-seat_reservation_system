@@ -29,6 +29,20 @@ class SeatStore:
         total = len(self._seats)
         return {"total": total, "reserved": reserved, "available": total - reserved}
 
+    def nearest_available(self, seat_id):
+        self._get(seat_id)
+        available_seats = [
+            candidate for candidate, name in self._seats.items() if name is None
+        ]
+        if not available_seats:
+            raise ValueError("No available seats.")
+
+        # 거리가 같으면 더 작은 좌석 번호를 우선 추천한다.
+        return min(
+            available_seats,
+            key=lambda candidate: (abs(candidate - seat_id), candidate),
+        )
+
     def _get(self, seat_id):
         if seat_id not in self._seats:
             raise ValueError("Seat does not exist.")

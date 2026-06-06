@@ -17,3 +17,10 @@ def test_stats_counts_reserved_and_available():
     store = SeatStore([1, 2, 3])
     store.reserve(2, "Mina")
     assert store.stats() == {"total": 3, "reserved": 1, "available": 2}
+
+
+def test_nearest_available_returns_closest_seat():
+    store = SeatStore([1, 2, 3, 4, 5])
+    store.reserve(3, "Alex")
+
+    assert store.nearest_available(3) == 2

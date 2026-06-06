@@ -7,6 +7,7 @@ reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
+near <seat_id>            - Find nearest available seat
 help                      - Show this help
 exit                      - Exit the program"""
 
@@ -55,6 +56,11 @@ def run_cli():
                         **stats
                     )
                 )
+            elif command == "near":
+                # 입력한 좌석 번호와 가장 가까운 빈 좌석을 출력한다.
+                _require_args(command, args, 1)
+                seat_id = store.nearest_available(int(args[0]))
+                print(f"Nearest available seat: {seat_id}")
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:
