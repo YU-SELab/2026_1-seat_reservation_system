@@ -2,6 +2,7 @@ from seat_reservation_system.seat_store import SeatStore
 from seat_reservation_system.seats import SEAT_IDS
 
 HELP_TEXT = """Commands:
+search <name>             -Search seats by name
 list                      - List all seats
 reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
@@ -55,6 +56,14 @@ def run_cli():
                         **stats
                     )
                 )
+            elif command == "search":
+                _require_args(command, args, 1)
+                name = args[0]
+                seat_ids = store.search_by_name(name)
+                if seat_ids:
+                    print("Seat(s) reserved by {}: {}".format(name,", ".join(map(str,seat_ids))))
+                else:
+                    print("No seats found for {}".format(name))
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:

@@ -33,3 +33,6 @@ class SeatStore:
         if seat_id not in self._seats:
             raise ValueError("Seat does not exist.")
         return self._seats[seat_id]
+
+    def search_by_name(self,name):
+        return [seat_id for seat_id, reserved_name in self._seats.items() if reserved_name == name]
