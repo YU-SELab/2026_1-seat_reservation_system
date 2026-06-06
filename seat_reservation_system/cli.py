@@ -50,11 +50,7 @@ def run_cli():
                 _print_seat(seat_id, name)
             elif command == "stats":
                 stats = store.stats()
-                print(
-                    "Total: {total}, Reserved: {reserved}, Available: {available}".format(
-                        **stats
-                    )
-                )
+                _print_stats(stats)
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:
@@ -64,6 +60,34 @@ def run_cli():
 def _print_seat(seat_id, name):
     label = f"reserved by {name}" if name else "available"
     print(f"Seat {seat_id}: {label}")
+
+
+def _print_stats(stats):
+    reserved_list = _format_seat_list(stats["reserved_seats"])
+    available_list = _format_seat_list(stats["available_seats"])
+    bar = _make_occupancy_bar(stats["occupancy_rate"])
+
+    print(f"Total seats     : {stats['total']}")
+    print(f"Reserved seats  : {stats['reserved']}")
+    print(f"Available seats : {stats['available']}")
+    print(f"Occupancy rate  : {stats['occupancy_rate']:.1f}%")
+    print(f"Availability    : {stats['availability_rate']:.1f}%")
+    print(f"Reserved list   : {reserved_list}")
+    print(f"Available list  : {available_list}")
+    print(f"Occupancy bar   : {bar} {stats['occupancy_rate']:.1f}%")
+    print(f"Status          : {stats['status']}")
+
+
+def _format_seat_list(seat_ids):
+    if not seat_ids:
+        return "-"
+    return ", ".join(str(seat_id) for seat_id in seat_ids)
+
+
+def _make_occupancy_bar(occupancy_rate, width=20):
+    filled = round(width * occupancy_rate / 100)
+    empty = width - filled
+    return "[" + "#" * filled + "-" * empty + "]"
 
 
 def _require_args(command, args, count):
