@@ -1,9 +1,7 @@
-from seat_reservation_system.cli import run_cli
+from cli import run_cli
 
-
-def main() -> None:
+def main():
     run_cli()
-
 
 if __name__ == "__main__":
     main()
