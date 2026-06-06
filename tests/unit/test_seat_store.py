@@ -27,5 +27,5 @@ def test_find_by_user():
     store.reserve(2, "Mina")
 
     assert store.find_by_user("Alex") == [1, 3]
-    assert store.find_by_user(Mina") == [2]
+    assert store.find_by_user("Mina") == [2]
     assert store.find_by_user("없는사람") == []
