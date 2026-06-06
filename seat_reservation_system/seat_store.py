@@ -1,3 +1,6 @@
+import csv
+import json
+
 class SeatStore:
     def __init__(self, seat_ids):
         self._seats = {seat_id: None for seat_id in seat_ids}
@@ -33,3 +36,23 @@ class SeatStore:
         if seat_id not in self._seats:
             raise ValueError("Seat does not exist.")
         return self._seats[seat_id]
+    def export_csv(self, filename="reservations.csv"):  # csv 저장 함수
+        with open(filename, mode='w', newline='', encoding='utf-8') as f:
+            writer = csv.writer(f)
+            writer.writerow(["Seat_ID", "Name", "Status"])
+            for seat_id, name in self._seats.items():
+                status = "Reserved" if name else "Available"
+                writer.writerow([seat_id, name if name else "", status])
+        return filename
+
+    def export_json(self, filename="reservations.json"):  # json 저장 함수
+        data = {
+            seat_id: {
+                "name": name,
+                "status": "Reserved" if name else "Available"
+            }
+            for seat_id, name in self._seats.items()
+        }
+        with open(filename, mode='w', encoding='utf-8') as f:
+            json.dump(data, f, indent=4, ensure_ascii=False)
+        return filename

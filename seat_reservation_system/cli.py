@@ -7,6 +7,7 @@ reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
+export <format>           - Export reservations to 'csv' or 'json'
 help                      - Show this help
 exit                      - Exit the program"""
 
@@ -55,10 +56,27 @@ def run_cli():
                         **stats
                     )
                 )
+            elif command == "export":
+                _require_args(command, args, 1)
+                fmt = args[0].lower()
+                if fmt == "csv":
+                    filename = store.export_csv()
+                    print(f"Successfully exported to {filename}")
+                elif fmt == "json":
+                    filename = store.export_json()
+                    print(f"Successfully exported to {filename}")
+                else:
+                    print("Error: Format must be 'csv' or 'json'.")
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:
-            print(f"Error: {exc}")
+            # 숫자가 아닌 좌석 번호가 올 때(ValueError: invalid literal for int())에 대한 친절한 메시지 처리
+            if "invalid literal for int()" in str(exc):
+                print("Error: Seat ID must be a valid integer.")
+            else:
+                print(f"Error: {exc}")
+        except Exception as exc: #프로그램 다운 차단
+            print(f"Unexpected error occurred: {exc}")
 
 
 def _print_seat(seat_id, name):
