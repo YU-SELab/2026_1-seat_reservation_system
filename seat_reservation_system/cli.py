@@ -1,3 +1,4 @@
+import os 
 from seat_reservation_system.seat_store import SeatStore
 from seat_reservation_system.seats import SEAT_IDS
 
@@ -12,7 +13,13 @@ exit                      - Exit the program"""
 
 
 def run_cli():
-    store = SeatStore(SEAT_IDS)
+    # 실행 위치와 무관하게 항상 현재 파일(cli.py)이 있는 폴더에 저장되도록 절대 경로를 생성한다.
+    current_dir = os.path.dirname(__file__)
+    save_file = os.path.join(current_dir, "reservations.json")
+    
+    #SeatStore 객체를 생성할 때 세이브 파일 경로(save_file)를 함께 전달하여 저장 기능을 활성화한다.
+    store = SeatStore(SEAT_IDS, save_file)
+
     print("Seat Reservation System CLI")
     print("Type 'help' to see available commands.")
     while True:
