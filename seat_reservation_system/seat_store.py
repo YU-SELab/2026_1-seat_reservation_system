@@ -21,6 +21,16 @@ class SeatStore:
         self._seats[seat_id] = None
         return seat_id, None
 
+    def search(self, keyword):
+        keyword = keyword.strip()
+
+        keyword_lower = keyword.lower()
+        return [
+            (seat_id, name)
+            for seat_id, name in self._seats.items()
+            if name is not None and keyword_lower in name.lower()
+        ]
+
     def status(self, seat_id):
         return seat_id, self._get(seat_id)
 
