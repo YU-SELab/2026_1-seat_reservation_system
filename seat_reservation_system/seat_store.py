@@ -29,6 +29,11 @@ class SeatStore:
         total = len(self._seats)
         return {"total": total, "reserved": reserved, "available": total - reserved}
 
+    # 예약자 이름으로 좌석 번호들을 찾아 리스트로 반환
+    def find_by_user(self, name):
+        """예약자 이름으로 좌석 검색"""
+        return [seat_id for seat_id, reserved_by in self._seats.items() if reserved_by == name]
+
     def _get(self, seat_id):
         if seat_id not in self._seats:
             raise ValueError("Seat does not exist.")
