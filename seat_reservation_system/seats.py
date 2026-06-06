@@ -1,1 +1,1 @@
-SEAT_IDS = list(range(1, 21))
+SEAT_IDS = list(range(1, 11))
