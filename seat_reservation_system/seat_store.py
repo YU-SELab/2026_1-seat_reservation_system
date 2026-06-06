@@ -12,6 +12,18 @@ class SeatStore:
         self._seats[seat_id] = name
         return seat_id, name
 
+    #여러좌석이 모두 비어있는지 확인한 후 한번에 예약한다.
+    def reserve_many(self, seat_ids, name):
+        reserved = []
+        for seat_id in seat_ids:
+            current = self._get(seat_id)
+            if current is not None:
+                raise ValueError(f"Seat {seat_id} is already reserved.")
+        for seat_id in seat_ids:
+            self._seats[seat_id] = name
+            reserved.append((seat_id, name))
+        return reserved
+
     def cancel(self, seat_id, name=None):
         current = self._get(seat_id)
         if current is None:
