@@ -2,14 +2,15 @@ from seat_reservation_system.seat_store import SeatStore
 from seat_reservation_system.seats import SEAT_IDS
 
 HELP_TEXT = """Commands:
-list                      - List all seats
-reserve <seat_id> <name>  - Reserve a seat
-cancel <seat_id> [name]   - Cancel a reservation
-status <seat_id>          - Show seat status
-stats                     - Show summary stats
-help                      - Show this help
-exit                      - Exit the program"""
-
+list                              - List all seats
+reserve <seat_id> <name>          - Reserve a seat
+reserve_many <id1> <id2>...<name> -Reserve multiple seats at once
+cancel <seat_id> [name]           - Cancel a reservation
+status <seat_id>                  - Show seat status
+stats                             - Show summary stats             
+help                              - Show this help
+exit                              - Exit the program"""
+  
 
 def run_cli():
     store = SeatStore(SEAT_IDS)
@@ -38,7 +39,14 @@ def run_cli():
             elif command == "reserve":
                 _require_args(command, args, 2)
                 seat_id, name = store.reserve(int(args[0]), args[1])
-                _print_seat(seat_id, name)
+                _print_seat(seat_id, name)             
+            elif command == "reserve_many":
+                _require_args(command, args, 2)
+                name = args[-1]
+                seat_ids = [int(a) for a in args[:-1]]
+                results = store.reserve_many(seat_ids, name)
+                for seat_id, n in results:
+                  _print_seat(seat_id, n)
             elif command == "cancel":
                 _require_args(command, args, 1)
                 name = args[1] if len(args) > 1 else None

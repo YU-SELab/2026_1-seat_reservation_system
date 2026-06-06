@@ -11,6 +11,14 @@ class SeatStore:
             raise ValueError("Seat is already reserved.")
         self._seats[seat_id] = name
         return seat_id, name
+    
+    def reserve_many(self, seat_ids, name):
+        for seat_id in seat_ids:
+            if self._get(seat_id) is not None:
+                raise ValueError(f"Seat {seat_id} is already reserved.")
+        for seat_id in seat_ids:
+            self._seats[seat_id] = name
+        return [(sid, name) for sid in seat_ids]
 
     def cancel(self, seat_id, name=None):
         current = self._get(seat_id)
