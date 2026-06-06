@@ -56,26 +56,26 @@ def run_cli():
                         **stats
                     )
                 )
-            elif command == "export":
+            elif command == "export": # export 입력 분기
                 _require_args(command, args, 1)
                 fmt = args[0].lower()
-                if fmt == "csv":
+                if fmt == "csv": # format 확인 csv나 json이 아니라면 예외 처리
                     filename = store.export_csv()
-                    print(f"Successfully exported to {filename}")
+                    print(f"Successfully exported to {filename}") 
                 elif fmt == "json":
                     filename = store.export_json()
                     print(f"Successfully exported to {filename}")
                 else:
-                    print("Error: Format must be 'csv' or 'json'.")
+                    print("Error: Format must be 'csv' or 'json'.") # foramt 오타, 지원하지 않는 형식 감지
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:
-            # 숫자가 아닌 좌석 번호가 올 때(ValueError: invalid literal for int())에 대한 친절한 메시지 처리
+            # 숫자가 아닌 좌석 번호가 올 때 예외 처리
             if "invalid literal for int()" in str(exc):
                 print("Error: Seat ID must be a valid integer.")
             else:
                 print(f"Error: {exc}")
-        except Exception as exc: #프로그램 다운 차단
+        except Exception as exc: #프로그램 다운 차단, csv가 열려있을때 저장시도하면 다운되는 에러 차단.
             print(f"Unexpected error occurred: {exc}")
 
 
