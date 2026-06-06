@@ -5,6 +5,7 @@ HELP_TEXT = """Commands:
 list                      - List all seats
 reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
+search <seat_id>          - Search seats
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
 help                      - Show this help
@@ -55,6 +56,19 @@ def run_cli():
                         **stats
                     )
                 )
+            # [기능 추가] : 검색 기능
+            elif command == "search":
+                _require_args(command, args, 1)
+                name = args[0] #필요한 인자 : 이름
+
+                seats = store.search(name)
+
+                if seats:
+                    #리스트를 문자열로 변환후 , 로 나누기
+                    seat_str = ", ".join(map(str,seats))
+                    print(f"Seats reserved by {name}: {seat_str}")
+                else : #빈 리스트일 때
+                    print(f"No reservations found : '{name}'.")
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:

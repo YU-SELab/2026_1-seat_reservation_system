@@ -33,3 +33,20 @@ class SeatStore:
         if seat_id not in self._seats:
             raise ValueError("Seat does not exist.")
         return self._seats[seat_id]
+    
+
+    # [기능 추가] : 검색 로직
+    def search(self, name):
+        """
+        기능 설명 :
+        특정 이름으로 예약된 모든 좌석 ID 목록을 반환
+        key : value 형태이니, 선형 탐색으로 모든 걸 비교함
+        """
+        #찾은 좌석의 key(ID)를 list로 저장
+        searched_seats = [
+            seat_id 
+            for seat_id, reserved_name in self._seats.items() 
+            if reserved_name == name
+                        ]
+        return searched_seats #찾은 리스트 리턴 ex) [1,3,4]
+        #없다면 빈 리스트가 반환되니 [] == FALSE
