@@ -6,6 +6,7 @@ list                      - List all seats
 reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
+search <name>             - Search seats by reserver name
 stats                     - Show summary stats
 help                      - Show this help
 exit                      - Exit the program"""
@@ -48,6 +49,15 @@ def run_cli():
                 _require_args(command, args, 1)
                 seat_id, name = store.status(int(args[0]))
                 _print_seat(seat_id, name)
+            elif command == "search":
+                _require_args(command, args, 1)
+                keyword = " ".join(args)
+                results = store.search(keyword)
+                if not results:
+                    print(f"No reservations found for '{keyword}'.")
+                else:
+                    for seat_id, name in results:
+                        _print_seat(seat_id, name) 
             elif command == "stats":
                 stats = store.stats()
                 print(
