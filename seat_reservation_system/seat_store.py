@@ -33,3 +33,13 @@ class SeatStore:
         if seat_id not in self._seats:
             raise ValueError("Seat does not exist.")
         return self._seats[seat_id]
+
+def get_seat_layout(self, seats_per_row: int = 5) -> list:
+    
+    all_seats = sorted(self.seats.values(), key=lambda s: s.seat_id)
+    
+    layout = []
+    for i in range(0, len(all_seats), seats_per_row):
+        layout.append(all_seats[i:i + seats_per_row])
+        
+    return layout
