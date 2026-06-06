@@ -3,9 +3,11 @@ from seat_reservation_system.seats import SEAT_IDS
 
 HELP_TEXT = """Commands:
 list                      - List all seats
+available                 - List only available seats
 reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
+find <name>               - Find seats reserved by a name
 stats                     - Show summary stats
 help                      - Show this help
 exit                      - Exit the program"""
@@ -35,6 +37,13 @@ def run_cli():
             if command == "list":
                 for seat_id, name in store.list_seats():
                     _print_seat(seat_id, name)
+            elif command == "available":
+                seats = store.available_seats()
+                if not seats:
+                    print("No available seats.")
+                else:
+                    for seat_id, name in seats:
+                        _print_seat(seat_id, name)
             elif command == "reserve":
                 _require_args(command, args, 2)
                 seat_id, name = store.reserve(int(args[0]), args[1])
@@ -48,6 +57,15 @@ def run_cli():
                 _require_args(command, args, 1)
                 seat_id, name = store.status(int(args[0]))
                 _print_seat(seat_id, name)
+            elif command == "find":
+                _require_args(command, args, 1)
+                target = args[0]
+                seats = store.find_by_name(target)
+                if not seats:
+                    print(f"No seats reserved by '{target}'.")
+                else:
+                    for seat_id, name in seats:
+                        _print_seat(seat_id, name)
             elif command == "stats":
                 stats = store.stats()
                 print(
