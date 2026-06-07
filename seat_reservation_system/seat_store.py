@@ -24,6 +24,18 @@ class SeatStore:
     def status(self, seat_id):
         return seat_id, self._get(seat_id)
 
+    def consecutive(self, n):
+        available = sorted(sid for sid, name in self._seats.items() if name is None)
+        results = []
+        run = []
+        for sid in available:
+            if run and sid != run[-1] + 1:
+                run = []
+            run.append(sid)
+            if len(run) >= n:
+                results.append(run[-n:])
+        return results
+
     def stats(self):
         reserved = sum(1 for name in self._seats.values() if name)
         total = len(self._seats)
