@@ -17,3 +17,19 @@ def test_stats_counts_reserved_and_available():
     store = SeatStore([1, 2, 3])
     store.reserve(2, "Mina")
     assert store.stats() == {"total": 3, "reserved": 1, "available": 2}
+def test_search_by_name_returns_reserved_seats():
+    store = SeatStore([1, 2, 3, 4])
+
+    store.reserve(1, "Alex")
+    store.reserve(3, "Alexander")
+    store.reserve(4, "Mina")
+
+    assert store.search_by_name("Alex") == [(1, "Alex"), (3, "Alexander")]
+
+
+def test_search_by_name_returns_empty_list_when_not_found():
+    store = SeatStore([1, 2])
+
+    store.reserve(1, "Alex")
+
+    assert store.search_by_name("Mina") == []
