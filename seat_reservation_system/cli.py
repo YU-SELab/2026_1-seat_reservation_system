@@ -5,13 +5,14 @@ HELP_TEXT = """Commands:
 list                      - List all seats
 reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
+move <from_id> <to_id> [name] - Move a reservation to another seat
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
 help                      - Show this help
 exit                      - Exit the program"""
 
 
-def run_cli():
+def run_cli() -> None:
     store = SeatStore(SEAT_IDS)
     print("Seat Reservation System CLI")
     print("Type 'help' to see available commands.")
@@ -44,6 +45,16 @@ def run_cli():
                 name = args[1] if len(args) > 1 else None
                 seat_id, name = store.cancel(int(args[0]), name)
                 _print_seat(seat_id, name)
+            elif command == "move":
+                _require_args(command, args, 2)
+                name = args[2] if len(args) > 2 else None
+                seat_id, name = store.move_reservation(
+                    int(args[0]),
+                    int(args[1]),
+                    name,
+                )
+                print(f"Moved reservation to seat {seat_id}.")
+                _print_seat(seat_id, name)
             elif command == "status":
                 _require_args(command, args, 1)
                 seat_id, name = store.status(int(args[0]))
@@ -61,11 +72,11 @@ def run_cli():
             print(f"Error: {exc}")
 
 
-def _print_seat(seat_id, name):
+def _print_seat(seat_id: int, name: str | None) -> None:
     label = f"reserved by {name}" if name else "available"
     print(f"Seat {seat_id}: {label}")
 
 
-def _require_args(command, args, count):
+def _require_args(command: str, args: list[str], count: int) -> None:
     if len(args) < count:
         raise ValueError(f"Usage: {command} requires {count} argument(s).")
