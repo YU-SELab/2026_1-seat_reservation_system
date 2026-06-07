@@ -8,6 +8,7 @@ cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
 help                      - Show this help
+recommend <count>         - Recommend consecutive seats and reserve
 exit                      - Exit the program"""
 
 
@@ -48,6 +49,37 @@ def run_cli():
                 _require_args(command, args, 1)
                 seat_id, name = store.status(int(args[0]))
                 _print_seat(seat_id, name)
+            elif command == "recommend":
+                _require_args(command, args, 1)
+                count = int(args[0])
+                
+                if count <= 0:
+                    raise ValueError("Count must be greater than 0.")
+                
+                # Call recommendation function
+                recommended_seats = store.recommend_consecutive_seats(count)
+                
+                if recommended_seats:
+                    # Parse recommended seats to string
+                    seats_str = ", ".join(map(str, recommended_seats))
+                    print(f"Recommended seats: {seats_str}")
+                    
+                    # Confirm reservation
+                    choice = input("Do you want to reserve these seats? (y/n): ").strip().lower()
+                    if choice == "y":
+                        name = input("Enter your name: ").strip()
+                        if not name:
+                            raise ValueError("Name cannot be empty.")
+                        
+                        # Reserve all recommended seats
+                        for seat_id in recommended_seats:
+                            store.reserve(seat_id, name)
+                            _print_seat(seat_id, name)
+                        print("Reservation completed successfully!")
+                    else:
+                        print("Recommendation canceled.")
+                else:
+                    print(f"No consecutive seats found for {count} people.")
             elif command == "stats":
                 stats = store.stats()
                 print(

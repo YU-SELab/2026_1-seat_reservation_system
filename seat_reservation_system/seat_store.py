@@ -33,3 +33,39 @@ class SeatStore:
         if seat_id not in self._seats:
             raise ValueError("Seat does not exist.")
         return self._seats[seat_id]
+
+    
+    def recommend_consecutive_seats(self, count):
+        
+        # Find consecutive available seats based on the requested count.
+        
+        # Sort seat IDs in ascending order
+        all_seat_ids = sorted(self._seats.keys())
+        
+        # Check all seats from the beginning to find consecutive available ones
+        for i in range(len(all_seat_ids) - count + 1):
+            is_match = True
+            current_group = []
+            
+            # Check if 'count' number of seats are consecutive starting from index i
+            for j in range(count):
+                seat_id = all_seat_ids[i + j]
+                
+                # Condition A: Fail if the seat is already reserved (not None)
+                if self._seats[seat_id] is not None:
+                    is_match = False
+                    break
+                
+                # Condition B: Fail if seat numbers are not continuous (e.g., 10 then 21)
+                if j > 0 and (seat_id - current_group[-1] != 1):
+                    is_match = False
+                    break
+                    
+                current_group.append(seat_id)
+            
+            # Return the seat list immediately if all conditions are met
+            if is_match:
+                return current_group
+                
+        # Return an empty list if no consecutive seats are found after checking all
+        return []
