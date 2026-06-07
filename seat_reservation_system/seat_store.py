@@ -24,6 +24,14 @@ class SeatStore:
     def status(self, seat_id):
         return seat_id, self._get(seat_id)
 
+    def search_by_name(self, name):
+        target = name.casefold()
+        return [
+            (seat_id, reserved_name)
+            for seat_id, reserved_name in self._seats.items()
+            if reserved_name and reserved_name.casefold() == target
+        ]
+
     def stats(self):
         reserved = sum(1 for name in self._seats.values() if name)
         total = len(self._seats)
