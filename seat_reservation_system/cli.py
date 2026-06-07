@@ -2,8 +2,10 @@ from seat_reservation_system.seat_store import SeatStore
 from seat_reservation_system.seats import SEAT_IDS
 
 HELP_TEXT = """Commands:
+Note: <> = required, [] = optional
 list                      - List all seats
 reserve <seat_id> <name>  - Reserve a seat
+reserver_search <name>    - Search for seats reserved by a name
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
@@ -55,6 +57,14 @@ def run_cli():
                         **stats
                     )
                 )
+            elif command == "reserver_search":
+                _require_args(command, args, 1)
+                name = args[0]
+                reserver = store.reserver_search(name)
+                if reserver:
+                    print(f"{name} reserved seat {', '.join(map(str, reserver))}")
+                else:
+                    print(f"{name} has no reservations.")
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:
