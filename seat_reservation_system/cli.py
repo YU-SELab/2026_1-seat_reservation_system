@@ -1,18 +1,20 @@
 from seat_reservation_system.seat_store import SeatStore
-from seat_reservation_system.seats import SEAT_IDS
+#구역 정보 추가
+from seat_reservation_system.seats import SEAT_IDS, ZONES 
 
 HELP_TEXT = """Commands:
-list                      - List all seats
-reserve <seat_id> <name>  - Reserve a seat
-cancel <seat_id> [name]   - Cancel a reservation
-status <seat_id>          - Show seat status
-stats                     - Show summary stats
-help                      - Show this help
-exit                      - Exit the program"""
+list [zone]               - 전체좌석조회(구역 A/B/C 필터 가능)
+reserve <seat_id> <name>  - 좌석 예약
+cancel <seat_id> [name]   - 예약취소
+status <seat_id>          - 좌석상태 확인
+stats [zone]              - 통계조회(구역 A/B/C 필터 가능)
+help                      - 도움말 보기
+exit                      - 프로그램 종료"""
 
 
 def run_cli():
-    store = SeatStore(SEAT_IDS)
+    #구역 정보 전달
+    store = SeatStore(SEAT_IDS,ZONES) 
     print("Seat Reservation System CLI")
     print("Type 'help' to see available commands.")
     while True:
@@ -33,12 +35,13 @@ def run_cli():
             continue
         try:
             if command == "list":
-                for seat_id, name in store.list_seats():
-                    _print_seat(seat_id, name)
+                zone=args[0].upper() if args else None
+                for seat_id, name in store.list_seats(zone):
+                    _print_seat(seat_id, name,store.get_zone(seat_id))
             elif command == "reserve":
                 _require_args(command, args, 2)
-                seat_id, name = store.reserve(int(args[0]), args[1])
-                _print_seat(seat_id, name)
+                seat_id, name,zone = store.reserve(int(args[0]), args[1]) #반환값에 zone 추가
+                _print_seat(seat_id, name,zone)
             elif command == "cancel":
                 _require_args(command, args, 1)
                 name = args[1] if len(args) > 1 else None
@@ -47,9 +50,11 @@ def run_cli():
             elif command == "status":
                 _require_args(command, args, 1)
                 seat_id, name = store.status(int(args[0]))
-                _print_seat(seat_id, name)
+                #zone출력 추
+                _print_seat(seat_id, name, store.get_zone(seat_id))
             elif command == "stats":
-                stats = store.stats()
+                zone=args[0].upper() if args else None
+                stats = store.stats(zone)
                 print(
                     "Total: {total}, Reserved: {reserved}, Available: {available}".format(
                         **stats
@@ -61,9 +66,11 @@ def run_cli():
             print(f"Error: {exc}")
 
 
-def _print_seat(seat_id, name):
+def _print_seat(seat_id, name,zone=None):
     label = f"reserved by {name}" if name else "available"
-    print(f"Seat {seat_id}: {label}")
+    #구역 정보 없을 경우 생략
+    zone_label=f" (Zone {zone})" if zone else ""  
+    print(f"Seat {seat_id}{zone_label}: {label}")
 
 
 def _require_args(command, args, count):
