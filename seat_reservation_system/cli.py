@@ -5,6 +5,7 @@ HELP_TEXT = """Commands:
 list                      - List all seats
 reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
+random <name>             - Reserve any random seat
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
 help                      - Show this help
@@ -55,6 +56,15 @@ def run_cli():
                         **stats
                     )
                 )
+            #[기능 추가] : 랜덤 예약
+            elif command == "random":
+                _require_args(command, args, 1)
+                name =args[0] #인자는 1개
+
+                #랜덤 실행
+                seat_id, name = store.random_reserve(name)
+                print(f"Seat {seat_id} has been randomly reserved by {name}.")
+
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:

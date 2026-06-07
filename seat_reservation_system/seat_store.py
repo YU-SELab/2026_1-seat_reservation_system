@@ -1,3 +1,5 @@
+import random #랜덤을 불러오기 위해서
+
 class SeatStore:
     def __init__(self, seat_ids):
         self._seats = {seat_id: None for seat_id in seat_ids}
@@ -33,3 +35,25 @@ class SeatStore:
         if seat_id not in self._seats:
             raise ValueError("Seat does not exist.")
         return self._seats[seat_id]
+
+    # [기능 추가] : 랜덤 예약 함수
+    def random_reserve(self, name):
+        """
+        기능 설명:
+        현재 비어 있는 좌석 중 무작위로 하나를 선별하여 예약
+        """
+        #비어있는 좌석들 ID만 리스트에 담아 불러오기
+        available_seat = [
+            seat_id 
+            for seat_id, reserved_name in self._seats.items() 
+            if reserved_name is None
+        ]
+
+        #아무것도 없다면(빈 리스트), ValueError
+        if not available_seat:
+            raise ValueError("No available Seats left.")
+        
+        #비어있는 좌석들 중 랜덤으로 선별해 선택하고 반환
+        choice_seat = random.choice(available_seat)
+        self._seats[choice_seat] = name
+        return choice_seat, name
