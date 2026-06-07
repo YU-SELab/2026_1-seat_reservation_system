@@ -8,7 +8,8 @@
 Seat Reservation System CLI는 명령어 기반으로 좌석 예약을 관리하는 미니 예약 시스템입니다.
 
 사용자는 전체 좌석 목록을 확인하고, 원하는 좌석을 예약할 수 있습니다.  
-예약된 좌석의 상태를 확인하거나, 필요하면 예약을 취소할 수도 있습니다.
+예약된 좌석의 상태를 확인하거나, 필요하면 예약을 취소할 수도 있습니다.  
+연속된 좌석이 필요한 경우, 원하는 개수를 입력하면 가능한 연속 좌석 조합을 모두 확인할 수 있습니다.
 
 현재는 인메모리 저장소를 사용하며, 향후 좌석 구역, 가격 등급, 파일 저장, 예약자 관리 등으로 확장할 수 있습니다.
 
@@ -18,10 +19,12 @@ flowchart LR
     B --> C[예약 상태 확인]
     C --> D[예약 취소]
     C --> E[예약 통계 확인]
+    A --> F[연속 좌석 조회]
+    F --> B
 
     classDef main fill:#E3F2FD,stroke:#0D47A1,stroke-width:1px,color:#0D47A1;
 
-    class A,B,C,E,D main;
+    class A,B,C,D,E,F main;
 ```
 
 ## ✨ Features
@@ -31,6 +34,7 @@ flowchart LR
 - 예약 취소
 - 특정 좌석 상태 확인
 - 예약 통계 조회
+- 연속된 n개의 빈 좌석 조합 조회
 - 인메모리 기반 좌석 관리
 
 ## 🚀 Quick Start
@@ -45,6 +49,7 @@ python -m seat_reservation_system.main
 
 ```text
 seat> list
+seat> consecutive 3
 seat> reserve 3 Alex
 seat> status 3
 seat> cancel 3 Alex
@@ -60,6 +65,7 @@ seat> stats
 | `cancel <seat_id> [name]`  | 특정 좌석의 예약을 취소합니다.      |
 | `status <seat_id>`         | 특정 좌석의 예약 상태를 확인합니다. |
 | `stats`                    | 전체 좌석 예약 통계를 확인합니다.   |
+| `consecutive <n>`          | 연속된 n개의 빈 좌석 조합을 조회합니다. |
 | `help`                     | 사용 가능한 명령어를 출력합니다.    |
 | `exit`                     | 프로그램을 종료합니다.              |
 
@@ -93,7 +99,7 @@ Seat Reservation System CLI는 기본적인 좌석 예약 흐름을 구현한 �
 - 예약자 이름 검색
 - 예약 내역 파일 저장
 - CSV 또는 JSON 내보내기
-- 여러 좌석 동시 예약
+- 연속 좌석 선택 후 바로 예약으로 이어지는 흐름
 - 더 명확한 입력 오류 메시지
 - 예약/취소 흐름에 대한 테스트 보강
 

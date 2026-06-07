@@ -7,6 +7,7 @@ reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
+consecutive <n>           - Show all consecutive n available seats
 help                      - Show this help
 exit                      - Exit the program"""
 
@@ -55,6 +56,15 @@ def run_cli():
                         **stats
                     )
                 )
+            elif command == "consecutive":
+                _require_args(command, args, 1)
+                n = int(args[0])
+                groups = store.consecutive(n)
+                if not groups:
+                    print(f"연속된 {n}개의 좌석이 없습니다.")
+                else:
+                    for group in groups:
+                        print(" ".join(str(sid) for sid in group))
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:
