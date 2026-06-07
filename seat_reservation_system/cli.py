@@ -1,11 +1,13 @@
 from seat_reservation_system.seat_store import SeatStore
 from seat_reservation_system.seats import SEAT_IDS
 
+# 검색 명령어 추가 및 도움말 업데이트
 HELP_TEXT = """Commands:
 list                      - List all seats
 reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
+search <name>             - Find seats reserved by name
 stats                     - Show summary stats
 help                      - Show this help
 exit                      - Exit the program"""
@@ -48,6 +50,16 @@ def run_cli():
                 _require_args(command, args, 1)
                 seat_id, name = store.status(int(args[0]))
                 _print_seat(seat_id, name)
+            #검색 명령어 기능 구현
+            elif command == "search":
+                _require_args(command, args, 1)
+                seats = store.find_by_name(args[0])
+                if not seats:
+                    print("No reservation found.")
+                else:
+                    print(f"Reserved seats for {args[0]}:")
+                    for seat_id in seats:
+                        print(f"Seat {seat_id}")
             elif command == "stats":
                 stats = store.stats()
                 print(
