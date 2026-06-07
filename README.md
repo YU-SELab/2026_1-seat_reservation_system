@@ -29,6 +29,7 @@ flowchart LR
 - 전체 좌석 목록 조회
 - 좌석 예약
 - 예약 취소
+- 예약 좌석 이동
 - 특정 좌석 상태 확인
 - 예약 통계 조회
 - 인메모리 기반 좌석 관리
@@ -46,8 +47,10 @@ python -m seat_reservation_system.main
 ```text
 seat> list
 seat> reserve 3 Alex
+seat> move 3 5 Alex
 seat> status 3
-seat> cancel 3 Alex
+seat> status 5
+seat> cancel 5 Alex
 seat> stats
 ```
 
@@ -58,6 +61,7 @@ seat> stats
 | `list`                     | 전체 좌석 목록을 조회합니다.        |
 | `reserve <seat_id> <name>` | 특정 좌석을 예약합니다.             |
 | `cancel <seat_id> [name]`  | 특정 좌석의 예약을 취소합니다.      |
+| `move <from_id> <to_id> [name]` | 예약을 다른 빈 좌석으로 이동합니다. |
 | `status <seat_id>`         | 특정 좌석의 예약 상태를 확인합니다. |
 | `stats`                    | 전체 좌석 예약 통계를 확인합니다.   |
 | `help`                     | 사용 가능한 명령어를 출력합니다.    |
