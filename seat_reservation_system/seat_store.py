@@ -24,6 +24,18 @@ class SeatStore:
     def status(self, seat_id):
         return seat_id, self._get(seat_id)
 
+    def search_by_name(self, name):
+        keyword = name.strip().lower()
+        if not keyword:
+            raise ValueError("Name is required.")
+
+        results = []
+        for seat_id, reserved_name in self._seats.items():
+            if reserved_name and keyword in reserved_name.lower():
+                results.append((seat_id, reserved_name))
+
+        return results
+
     def stats(self):
         reserved = sum(1 for name in self._seats.values() if name)
         total = len(self._seats)
