@@ -24,6 +24,23 @@ class SeatStore:
     def status(self, seat_id):
         return seat_id, self._get(seat_id)
 
+    def search_by_name(self, customer_name):
+        matched_seats = []
+
+        for seat_id, reserved_name in self._seats.items():
+            if reserved_name and reserved_name.lower() == customer_name.lower():
+                matched_seats.append(seat_id)
+
+        return matched_seats
+    def get_available_seats(self):
+        ept_seats = []
+
+        for seat_id, owner in self._seats.items():
+            if owner is None:
+                 ept_seats.append(seat_id)
+
+        return ept_seats
+
     def stats(self):
         reserved = sum(1 for name in self._seats.values() if name)
         total = len(self._seats)
