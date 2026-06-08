@@ -17,6 +17,8 @@ def test_stats_counts_reserved_and_available():
     store = SeatStore([1, 2, 3])
     store.reserve(2, "Mina")
     assert store.stats() == {"total": 3, "reserved": 1, "available": 2}
+
+
 def test_same_user_cannot_reserve_more_than_four_seats():
     store = SeatStore([1, 2, 3, 4, 5])
     store.reserve(1, "Alex")
@@ -28,7 +30,7 @@ def test_same_user_cannot_reserve_more_than_four_seats():
         store.reserve(5, "Alex")
         assert False, "Expected ValueError when exceeding reservation limit"
     except ValueError as exc:
-        assert str(exc) == "Alex has reached the maximum reservation limit of 4 seats."
+        assert str(exc) == "1인당 최대 4석까지만 예약할 수 있습니다."
 
 
 def test_user_can_reserve_again_after_canceling_a_seat():

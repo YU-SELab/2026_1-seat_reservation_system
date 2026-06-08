@@ -14,8 +14,7 @@ class SeatStore:
             raise ValueError("Seat is already reserved.")
         if self._count_reserved_by(name) >= MAX_RESERVATIONS_PER_USER:
             raise ValueError(
-                f"{name} has reached the maximum reservation limit of "
-                f"{MAX_RESERVATIONS_PER_USER} seats."
+                f"1인당 최대 {MAX_RESERVATIONS_PER_USER}석까지만 예약할 수 있습니다."
             )
         self._seats[seat_id] = name
         return seat_id, name

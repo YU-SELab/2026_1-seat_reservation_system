@@ -58,7 +58,8 @@ def run_cli():
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:
-            print(f"Error: {exc}")
+    print(f"예약 불가: {exc}")
+
 
 
 def _print_seat(seat_id, name):
