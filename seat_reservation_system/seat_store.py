@@ -1,4 +1,12 @@
+from seat_reservation_system.seats import ZONES
+
 class SeatStore:
+    def list_by_zone(self, zone: str):
+        zone = zone.upper()
+        if zone not in ZONES:
+            raise ValueError(f"Zone '{zone}' does not exist. Valid zones: {list(ZONES.keys())}")
+        return [(seat_id, self._seats[seat_id]) for seat_id in ZONES[zone]]
+
     def __init__(self, seat_ids):
         self._seats = {seat_id: None for seat_id in seat_ids}
 
