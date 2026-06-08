@@ -2,8 +2,8 @@ from seat_reservation_system.seat_store import SeatStore
 from seat_reservation_system.seats import SEAT_IDS
 
 HELP_TEXT = """Commands:
-list                      - List all seats
-reserve <seat_id> <name>  - Reserve a seat
+list [available|reserved] - List seats by status
+reserve <seat_id> <name> - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
@@ -32,8 +32,12 @@ def run_cli():
             print(HELP_TEXT)
             continue
         try:
+            # if command == "list":
+            #     for seat_id, name in store.list_seats():
+            #         _print_seat(seat_id, name)
             if command == "list":
-                for seat_id, name in store.list_seats():
+                status = args[0].lower() if args else None
+                for seat_id, name in store.list_seats(status):
                     _print_seat(seat_id, name)
             elif command == "reserve":
                 _require_args(command, args, 2)

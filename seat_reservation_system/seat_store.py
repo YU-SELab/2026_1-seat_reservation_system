@@ -1,10 +1,22 @@
+from streamlit import status
+
+
 class SeatStore:
     def __init__(self, seat_ids):
         self._seats = {seat_id: None for seat_id in seat_ids}
 
-    def list_seats(self):
-        return self._seats.items()
+    # def list_seats(self):
+    #     return self._seats.items()
 
+    def list_seats(self, status=None):
+        if status is None:
+            return self._seats.items()
+        if status == "available":
+            return [(seat_id, name) for seat_id, name in self._seats.items() if name is None]
+        if status == "reserved":
+            return [(seat_id, name) for seat_id, name in self._seats.items() if name is not None]
+        raise ValueError("Status filter must be 'available' or 'reserved'.")
+    
     def reserve(self, seat_id, name):
         current = self._get(seat_id)
         if current is not None:
