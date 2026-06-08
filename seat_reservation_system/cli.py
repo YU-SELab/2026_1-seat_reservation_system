@@ -1,5 +1,6 @@
 from seat_reservation_system.seat_store import SeatStore
 from seat_reservation_system.seats import SEAT_IDS
+from seat_reservation_system.notifier import Notifier
 
 HELP_TEXT = """Commands:
 list                      - List all seats
