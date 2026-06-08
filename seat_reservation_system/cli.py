@@ -8,6 +8,7 @@ reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
+auto <name>              - Auto assign first available seat
 help                      - Show this help
 exit                      - Exit the program
 """
@@ -63,10 +64,15 @@ def run_cli():
             elif command == "stats":
                 stats = store.stats()
                 print(
-                    "Total: {total}, Reserved: {reserved}, Available: {available}".format(
+                    "Total: {total}, Reserved: {reserved}, Available: {available}, Rate: {rate}%".format(
                         **stats
                     )
                 )
+
+            elif command == "auto":
+                _require_args(command, args, 1)
+                seat_id, name = store.suggest_and_reserve(args[0])
+                print(f"[AUTO ASSIGN] Seat {seat_id} assigned to {name}")
 
             else:
                 print("Unknown command. Type 'help' for commands.")
@@ -76,8 +82,10 @@ def run_cli():
 
 
 def _print_seat(seat_id, name):
-    label = f"reserved by {name}" if name else "available"
-    print(f"Seat {seat_id}: {label}")
+    if name == "AVAILABLE":
+        print(f"🟢 Seat {seat_id}: available")
+    else:
+        print(f"🔴 Seat {seat_id}: reserved by {name}")
 
 
 def _require_args(command, args, count):
