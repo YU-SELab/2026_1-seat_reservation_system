@@ -7,8 +7,10 @@ reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
+search <name>             - Search seats by reservation name
 help                      - Show this help
 exit                      - Exit the program"""
+
 
 
 def run_cli():
@@ -55,6 +57,19 @@ def run_cli():
                         **stats
                     )
                 )
+            elif command == "search":
+                _require_args(command, args, 1)  # 이름 인자가 들어왔는지 확인
+                target_name = args[0]
+                
+                # seat_store에서 구현한 검색 기능 호출
+                seat_ids = store.search_by_name(target_name)
+                
+                # 검색 결과 출력
+                if not seat_ids:
+                    print(f"No reservations found for '{target_name}'.")
+                else:
+                    seats_str = ", ".join(map(str, seat_ids))
+                    print(f"Name '{target_name}' is reserved at Seat {seats_str}.")
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:
