@@ -5,21 +5,25 @@ class SeatStore:
     def list_seats(self):
         return self._seats.items()
 
-    def reserve(self, seat_id, name):
-        current = self._get(seat_id)
-        if current is not None:
-            raise ValueError("Seat is already reserved.")
-        self._seats[seat_id] = name
-        return seat_id, name
+    def reserve(self, seat_ids, name):
+        for seat_id in seat_ids:
+            current = self._get(seat_id)
+            if current is not None:
+                raise ValueError(f"Seat {seat_id} is already reserved.")
+        for seat_id in seat_ids:
+            self._seats[seat_id] = name
+        return seat_ids, name
 
-    def cancel(self, seat_id, name=None):
-        current = self._get(seat_id)
-        if current is None:
-            raise ValueError("Seat is not reserved.")
-        if name and current != name:
-            raise ValueError("Name does not match the reservation.")
-        self._seats[seat_id] = None
-        return seat_id, None
+    def cancel(self, seat_ids, name=None):
+        for seat_id in seat_ids:
+            current = self._get(seat_id)
+            if current is None:
+                raise ValueError(f"Seat {seat_id} is not reserved.")
+            if name and current != name:
+                raise ValueError(f"Name does not match the reservation for seat {seat_id}.")
+        for seat_id in seat_ids:
+            self._seats[seat_id] = None
+        return seat_ids, None
 
     def status(self, seat_id):
         return seat_id, self._get(seat_id)
