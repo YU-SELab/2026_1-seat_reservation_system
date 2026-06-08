@@ -59,9 +59,19 @@ seat> stats
 | `reserve <seat_id> <name>` | 특정 좌석을 예약합니다.             |
 | `cancel <seat_id> [name]`  | 특정 좌석의 예약을 취소합니다.      |
 | `status <seat_id>`         | 특정 좌석의 예약 상태를 확인합니다. |
-| `stats`                    | 전체 좌석 예약 통계를 확인합니다.   |
+| `stats`                    | 전체 좌석 수, 예약률, 예약/잔여 좌석 목록을 확인합니다. |
 | `help`                     | 사용 가능한 명령어를 출력합니다.    |
 | `exit`                     | 프로그램을 종료합니다.              |
+
+`stats` 명령은 다음과 같은 형식으로 예약 통계를 출력합니다.
+
+```text
+seat> stats
+Total: 20, Reserved: 1, Available: 19
+Reservation rate: 5.0%
+Reserved seats: 3
+Available seats: 1, 2, 4, 5, ...
+```
 
 ## ✅ Test
 
