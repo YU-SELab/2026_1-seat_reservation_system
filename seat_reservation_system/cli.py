@@ -6,7 +6,7 @@ list                      - List all seats
 reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
-stats                     - Show summary stats
+stats                     - Show reservation stats
 help                      - Show this help
 exit                      - Exit the program"""
 
@@ -49,12 +49,7 @@ def run_cli():
                 seat_id, name = store.status(int(args[0]))
                 _print_seat(seat_id, name)
             elif command == "stats":
-                stats = store.stats()
-                print(
-                    "Total: {total}, Reserved: {reserved}, Available: {available}".format(
-                        **stats
-                    )
-                )
+                _print_stats(store.stats())
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:
@@ -64,6 +59,23 @@ def run_cli():
 def _print_seat(seat_id, name):
     label = f"reserved by {name}" if name else "available"
     print(f"Seat {seat_id}: {label}")
+
+
+def _print_stats(stats):
+    print(
+        "Total: {total}, Reserved: {reserved}, Available: {available}".format(
+            **stats
+        )
+    )
+    print("Reservation rate: {reservation_rate:.1f}%".format(**stats))
+    print("Reserved seats: {}".format(_format_seat_ids(stats["reserved_seats"])))
+    print("Available seats: {}".format(_format_seat_ids(stats["available_seats"])))
+
+
+def _format_seat_ids(seat_ids):
+    if not seat_ids:
+        return "None"
+    return ", ".join(str(seat_id) for seat_id in seat_ids)
 
 
 def _require_args(command, args, count):
