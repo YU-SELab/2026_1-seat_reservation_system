@@ -3,7 +3,7 @@ from seat_reservation_system.seats import SEAT_IDS
 
 HELP_TEXT = """Commands:
 list                      - List all seats
-reserve <seat_id> <name>  - Reserve a seat
+reserve <seat_id> <name>  - Reserve a seat (max 4 seats per person)
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
@@ -58,7 +58,7 @@ def run_cli():
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:
-            print(f"Error: {exc}")
+            print(f"예약 불가: {exc}")
 
 
 def _print_seat(seat_id, name):
