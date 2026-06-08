@@ -1,5 +1,6 @@
 from seat_reservation_system.seat_store import SeatStore
-from seat_reservation_system.seats import SEAT_IDS
+# get_seat_info 함수를 추가로 가져옵니다.
+from seat_reservation_system.seats import SEAT_IDS, get_seat_info
 
 HELP_TEXT = """Commands:
 list                      - List all seats
@@ -8,7 +9,7 @@ cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
 help                      - Show this help
-exit                      - Exit the program"""
+exit                      - Show this program"""
 
 
 def run_cli():
@@ -62,7 +63,14 @@ def run_cli():
 
 
 def _print_seat(seat_id, name):
-    label = f"reserved by {name}" if name else "available"
+    # 좌석 등급과 가격 정보를 가져옴
+    grade, price = get_seat_info(seat_id)
+    
+    if name:
+        label = f"reserved by {name} [{grade}석 - 결제금액: {price:,}원]"
+    else:
+        label = f"available [{grade}석 - 가격: {price:,}원]"
+        
     print(f"Seat {seat_id}: {label}")
 
 
