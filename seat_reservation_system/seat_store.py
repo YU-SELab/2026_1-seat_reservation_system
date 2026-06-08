@@ -1,3 +1,6 @@
+MAX_RESERVATIONS_PER_USER = 4
+
+
 class SeatStore:
     def __init__(self, seat_ids):
         self._seats = {seat_id: None for seat_id in seat_ids}
@@ -9,6 +12,11 @@ class SeatStore:
         current = self._get(seat_id)
         if current is not None:
             raise ValueError("Seat is already reserved.")
+        if self._count_reserved_by(name) >= MAX_RESERVATIONS_PER_USER:
+            raise ValueError(
+                f"{name} has reached the maximum reservation limit of "
+                f"{MAX_RESERVATIONS_PER_USER} seats."
+            )
         self._seats[seat_id] = name
         return seat_id, name
 
@@ -33,3 +41,6 @@ class SeatStore:
         if seat_id not in self._seats:
             raise ValueError("Seat does not exist.")
         return self._seats[seat_id]
+
+    def _count_reserved_by(self, name):
+        return sum(1 for reserved_name in self._seats.values() if reserved_name == name)
