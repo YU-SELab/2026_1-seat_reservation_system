@@ -1,7 +1,10 @@
 from seat_reservation_system.seat_store import SeatStore
 from seat_reservation_system.seats import SEAT_IDS
+from seat_reservation_system.seats import ZONES
 
 HELP_TEXT = """Commands:
+zones                     - List all zones and their seat ranges
+list <zone>               - List seats in a specific zone (e.g. list A)
 list                      - List all seats
 reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
@@ -33,8 +36,12 @@ def run_cli():
             continue
         try:
             if command == "list":
-                for seat_id, name in store.list_seats():
-                    _print_seat(seat_id, name)
+                if args:
+                    for seat_id, name in store.list_by_zone(args[0]):
+                        _print_seat(seat_id, name, zone=args[0].upper())
+                else:
+                    for seat_id, name in store.list_seats():
+                        _print_seat(seat_id, name)
             elif command == "reserve":
                 _require_args(command, args, 2)
                 seat_id, name = store.reserve(int(args[0]), args[1])
@@ -55,15 +62,19 @@ def run_cli():
                         **stats
                     )
                 )
+            elif command == "zones":
+                for zone, ids in ZONES.items():
+                    print(f"Zone {zone}: seats {ids[0]}~{ids[-1]}")
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:
             print(f"Error: {exc}")
 
 
-def _print_seat(seat_id, name):
+def _print_seat(seat_id, name, zone:str = ""):
     label = f"reserved by {name}" if name else "available"
-    print(f"Seat {seat_id}: {label}")
+    zone_tag = f"[zone {zone}] " if zone else ""
+    print(f"{zone_tag}Seat {seat_id}: {label}")
 
 
 def _require_args(command, args, count):
