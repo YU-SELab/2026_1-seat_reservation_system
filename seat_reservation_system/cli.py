@@ -2,13 +2,14 @@ from seat_reservation_system.seat_store import SeatStore
 from seat_reservation_system.seats import SEAT_IDS
 
 HELP_TEXT = """Commands:
-list                      - List all seats
+list                    - List all seats
+map                     - Show visual seat map
 reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
 help                      - Show this help
-exit                      - Exit the program"""
+exit                      - Show this help"""
 
 
 def run_cli():
@@ -35,6 +36,30 @@ def run_cli():
             if command == "list":
                 for seat_id, name in store.list_seats():
                     _print_seat(seat_id, name)
+            # 시각적 좌석 배치도 출력 기능
+            elif command == "map":
+                print("\n" + "=" * 21 + " SCREEN " + "=" * 21)
+                print()
+                
+                # 가로 5칸씩 줄바꿈하며 배치도 그리기
+                row_count = 0
+                for seat_id, name in store.list_seats():
+                    # 예매 완료면 [ X ], 빈자리면 번호 표시
+                   if name:
+                        seat_str = "[  X  ]"
+                    else:
+                        seat_str = f"[ {seat_id:02d} ]"
+                    
+                    print(seat_str, end="  ")
+                    row_count += 1
+                    
+                    # 5칸 출력할 때마다 줄바꿈
+                    if row_count % 5 == 0:
+                        print("\n")
+                
+                print("=" * 50)
+                print("(* X: 예매 완료 / 숫자: 예매 가능 좌석)\n")
+                
             elif command == "reserve":
                 _require_args(command, args, 2)
                 seat_id, name = store.reserve(int(args[0]), args[1])
