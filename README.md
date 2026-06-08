@@ -61,7 +61,7 @@ seat> stats
 | `status <seat_id>`         | 특정 좌석의 예약 상태를 확인합니다. |
 | `stats`                    | 전체 좌석 예약 통계를 확인합니다.   |
 | `help`                     | 사용 가능한 명령어를 출력합니다.    |
-| `exit`                     | 프로그램을 종료합니다.              |
+| `exit` / `quit`            | 프로그램을 종료합니다.              |
 
 ## ✅ Test
 
@@ -75,11 +75,11 @@ pytest -q
 
 ```text
 seat_reservation_system/
+├─ __init__.py  # 패키지 초기화 파일
 ├─ cli.py       # CLI 루프 및 명령 처리
-├─ seat_store.py      # 좌석 저장소 및 예약 로직
-├─ seats.py     # 기본 좌석 템플릿
 ├─ main.py      # 실행 진입점
-└─ __main__.py  # python -m 실행 진입점
+├─ seat_store.py      # 좌석 저장소 및 예약 로직
+└─ seats.py     # 기본 좌석 템플릿
 ```
 
 ## 🗺️ Roadmap
