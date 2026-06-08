@@ -20,6 +20,21 @@ class SeatStore:
             raise ValueError("Name does not match the reservation.")
         self._seats[seat_id] = None
         return seat_id, None
+    
+    def change(self, current_seat_id, new_seat_id, name=None):
+        # 예약된 좌석을 빈 좌석으로 변경합니다.
+        current_name = self._get(current_seat_id)
+        new_name = self._get(new_seat_id)
+        if current_name is None:
+            raise ValueError("Original seat is not reserved.")
+        if new_name is not None:
+            raise ValueError("Target seat is already reserved.")
+        if name and current_name != name:
+            raise ValueError("Reservation name does not match.")
+        # 기존 좌석 정보를 지우고, 새 좌석에 기존 예약자 이름을 저장합니다.
+        self._seats[current_seat_id]=None
+        self._seats[new_seat_id]=current_name
+        return new_seat_id, current_name
 
     def status(self, seat_id):
         return seat_id, self._get(seat_id)
