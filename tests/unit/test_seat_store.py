@@ -27,6 +27,16 @@ def test_list_by_zone_returns_correct_seats():
     assert seat_ids == ZONES["A"]
 
 def test_list_by_zone_invalid_raises():
+    store = SeatStore(list(range(1, 21)))
+    try:
+        store.list_by_zone("Z")
+    except ValueError as exc:
+        assert "Zone" in str(exc)
+    else:
+        raise AssertionError("Expected ValueError for invalid zone")
+
+
+def test_get_zone_returns_correct_zone():
     assert get_zone(1) == "A"
     assert get_zone(8) == "B"
     assert get_zone(15) == "C"
