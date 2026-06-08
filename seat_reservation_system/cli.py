@@ -8,6 +8,7 @@ cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
 help                      - Show this help
+matrix                    - You can check the seat location in the image
 exit                      - Exit the program"""
 
 
@@ -55,6 +56,16 @@ def run_cli():
                         **stats
                     )
                 )
+            elif command == "matrix":
+                print("\n=== SEAT STAGE / SCREEN ===")
+                seats_list = list(store.list_seats())
+                for i, (seat_id, name) in enumerate(seats_list):
+                    display = "[ X ]" if name else f"[{seat_id:02d}]"
+                    print(display, end=" ")
+                    
+                    if (i + 1) % 5 == 0:
+                        print()
+                print("===========================\n")
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:
