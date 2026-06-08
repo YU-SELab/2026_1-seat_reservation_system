@@ -9,6 +9,7 @@ class SeatStore:
         current = self._get(seat_id)
         if current is not None:
             raise ValueError("Seat is already reserved.")
+
         self._seats[seat_id] = name
         return seat_id, name
 
@@ -18,6 +19,7 @@ class SeatStore:
             raise ValueError("Seat is not reserved.")
         if name and current != name:
             raise ValueError("Name does not match the reservation.")
+
         self._seats[seat_id] = None
         return seat_id, None
 
@@ -27,7 +29,11 @@ class SeatStore:
     def stats(self):
         reserved = sum(1 for name in self._seats.values() if name)
         total = len(self._seats)
-        return {"total": total, "reserved": reserved, "available": total - reserved}
+        return {
+            "total": total,
+            "reserved": reserved,
+            "available": total - reserved
+        }
 
     def _get(self, seat_id):
         if seat_id not in self._seats:
