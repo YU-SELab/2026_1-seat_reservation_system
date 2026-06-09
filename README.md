@@ -106,7 +106,7 @@ Seat Reservation System CLI는 기본적인 좌석 예약 흐름을 구현한 �
 
 특히 아래 작업에 대한 기여가 필요합니다.
 
-- 🪑 좌석 구역 기능 추가
+- 🪑 ~~좌석 구역 기능 추가~~ Added after this version
 - 🎫 좌석 등급과 가격 계산 구현
 - 🔎 예약자 이름 검색 기능 추가
 - 💾 예약 내역 CSV/JSON 저장

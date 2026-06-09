@@ -33,3 +33,19 @@ class SeatStore:
         if seat_id not in self._seats:
             raise ValueError("Seat does not exist.")
         return self._seats[seat_id]
+    
+    
+    # Area Implement
+    def area(self, seat_id):
+        
+        self._get(seat_id)
+        
+        if 0<seat_id<6:
+            return "Area A"
+        elif 5<seat_id<11:
+            return "Area B"
+        elif 10<seat_id<16:
+            return "Area C"
+        elif 15<seat_id<21:
+            return "Area D"
+            
