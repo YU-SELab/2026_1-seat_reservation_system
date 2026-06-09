@@ -7,8 +7,9 @@ reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
+search <name>             - Search seats by reservation name
 help                      - Show this help
-exit                      - Exit the program"""
+exit                      - Show this program"""
 
 
 def run_cli():
@@ -55,6 +56,19 @@ def run_cli():
                         **stats
                     )
                 )
+            elif command == "search":
+                _require_args(command, args, 1)
+                search_name = args[0]
+                
+                # store에서 이름으로 좌석 번호들을 찾아옵니다.
+                found_seats = store.find_by_name(search_name)
+                
+                if found_seats:
+                    # 좌석 번호 리스트를 보기 좋게 쉼표로 연결해서 출력합니다. (예: 1, 2)
+                    seats_str = ", ".join(map(str, found_seats))
+                    print(f"'{search_name}' 이름으로 예매된 좌석: {seats_str}")
+                else:
+                    print(f"'{search_name}' 이름으로 예매된 내역을 찾을 수 없습니다.")
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:
