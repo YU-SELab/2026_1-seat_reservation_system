@@ -50,11 +50,19 @@ def run_cli():
                 _print_seat(seat_id, name)
             elif command == "stats":
                 stats = store.stats()
-                print(
-                    "Total: {total}, Reserved: {reserved}, Available: {available}".format(
-                        **stats
-                    )
-                )
+                print(f"Total: {stats['total']}, Reserved: {stats['reserved']}, Available: {stats['available']}")
+                
+                rate = stats['occupancy']
+                print(f"Occupancy Rate: {rate:.1f}%")
+                
+                if rate >= 100.0:
+                    status_msg = "만석 (Fully Booked)"
+                elif rate >= 70.0:
+                    status_msg = "혼잡 (Congested)"
+                else:
+                    status_msg = "여유 (Available)"
+                    
+                print(f"Status: {status_msg}")
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:

@@ -27,7 +27,7 @@ class SeatStore:
     def stats(self):
         reserved = sum(1 for name in self._seats.values() if name)
         total = len(self._seats)
-        return {"total": total, "reserved": reserved, "available": total - reserved}
+        return {"total": total, "reserved": reserved, "available": total - reserved, "occupancy": (reserved / total) * 100}
 
     def _get(self, seat_id):
         if seat_id not in self._seats:
