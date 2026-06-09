@@ -33,3 +33,14 @@ class SeatStore:
         if seat_id not in self._seats:
             raise ValueError("Seat does not exist.")
         return self._seats[seat_id]
+# seat_store.py 내부에 추가
+def reserve_multiple(self, seat_ids, name):
+    # 예약하려는 모든 좌석이 비어있는지 먼저 확인 (원자성 유지)
+    for seat_id in seat_ids:
+        if self._get(seat_id) is not None:
+            raise ValueError(f"Seat {seat_id} is already reserved.")
+    
+    # 모두 비어있다면 예약 처리
+    for seat_id in seat_ids:
+        self._seats[seat_id] = name
+    return seat_ids

@@ -2,8 +2,8 @@ from seat_reservation_system.seat_store import SeatStore
 from seat_reservation_system.seats import SEAT_IDS
 
 HELP_TEXT = """Commands:
-list                      - List all seats
-reserve <seat_id> <name>  - Reserve a seat
+list                    - List all seats
+reserve <seat_id> <name>  - Reserve a seat (e.g., reserve 1,2,3 Kim)
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
@@ -37,8 +37,13 @@ def run_cli():
                     _print_seat(seat_id, name)
             elif command == "reserve":
                 _require_args(command, args, 2)
-                seat_id, name = store.reserve(int(args[0]), args[1])
-                _print_seat(seat_id, name)
+                # 쉼표로 구분된 좌석 번호를 리스트로 변환
+                seat_ids = [int(s) for s in args[0].split(',')]
+                name = args[1]
+                
+                # 다중 예약 메서드 호출 (SeatStore에 해당 메서드가 있어야 함)
+                reserved_ids = store.reserve_multiple(seat_ids, name)
+                print(f"Seats {reserved_ids} reserved by {name}")
             elif command == "cancel":
                 _require_args(command, args, 1)
                 name = args[1] if len(args) > 1 else None
