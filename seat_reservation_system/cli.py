@@ -2,18 +2,18 @@ from seat_reservation_system.seat_store import SeatStore
 from seat_reservation_system.seats import SEAT_IDS
 
 HELP_TEXT = """Commands:
-list                      - List all seats
-reserve <seat_id> <name>  - Reserve a seat
-cancel <seat_id> [name]   - Cancel a reservation
-status <seat_id>          - Show seat status
-stats                     - Show summary stats
-help                      - Show this help
-exit                      - Exit the program"""
+list                    - List all seats
+reserve <seat_id> <name> - Reserve a seat (Max 2 seats per person)
+cancel <seat_id> [name] - Cancel a reservation
+status <seat_id>        - Show seat status
+stats                   - Show summary stats
+help                    - Show this help
+exit                    - Exit the program"""
 
 
 def run_cli():
     store = SeatStore(SEAT_IDS)
-    print("Seat Reservation System CLI")
+    print("Seat Reservation System CLI (Anti-Hoarding Mode)")
     print("Type 'help' to see available commands.")
     while True:
         try:
