@@ -35,6 +35,14 @@ def run_cli():
             if command == "list":
                 for seat_id, name in store.list_seats():
                     _print_seat(seat_id, name)
+                print("\n========= FRONT ============")
+                for i, (seat_id, name) in enumerate(store.list_seats()):
+                    display = "[XX]" if name else f"[{seat_id:02d}]"
+                    print(display, end=" ")
+                    
+                    if (i + 1) % 5 == 0:
+                        print()
+                print("============================\n")
             elif command == "reserve":
                 _require_args(command, args, 2)
                 seat_id, name = store.reserve(int(args[0]), args[1])
