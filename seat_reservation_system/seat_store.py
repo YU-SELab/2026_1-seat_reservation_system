@@ -33,3 +33,25 @@ class SeatStore:
         if seat_id not in self._seats:
             raise ValueError("Seat does not exist.")
         return self._seats[seat_id]
+
+    def find_quiet_seats(self):
+        """Returns a list of seats with no adjacent reserved neighbors."""
+        quiet_seats = []
+        ids = sorted(self._seats.keys())
+        for i in range(len(ids)):
+            current_id = ids[i]
+            
+            if self._seats[current_id] is not None:
+                continue
+            
+            left_is_free = True
+            if i > 0:
+                left_is_free = self._seats[ids[i-1]] is None
+            
+            right_is_free = True
+            if i < len(ids) - 1:
+                right_is_free = self._seats[ids[i+1]] is None
+            
+            if left_is_free and right_is_free:
+                quiet_seats.append(current_id)
+        return quiet_seats
