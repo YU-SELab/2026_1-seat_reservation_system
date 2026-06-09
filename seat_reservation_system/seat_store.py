@@ -24,6 +24,17 @@ class SeatStore:
     def status(self, seat_id):
         return seat_id, self._get(seat_id)
 
+    def find_by_name(self, name):
+        query = name.strip().casefold()
+        if not query:
+            raise ValueError("Search name cannot be empty.")
+
+        return [
+            (seat_id, reserved_by)
+            for seat_id, reserved_by in self._seats.items()
+            if reserved_by is not None and query in reserved_by.casefold()
+        ]
+
     def stats(self):
         reserved = sum(1 for name in self._seats.values() if name)
         total = len(self._seats)
