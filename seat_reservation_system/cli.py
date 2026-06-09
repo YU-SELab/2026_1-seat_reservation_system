@@ -2,13 +2,13 @@ from seat_reservation_system.seat_store import SeatStore
 from seat_reservation_system.seats import SEAT_IDS
 
 HELP_TEXT = """Commands:
-list                      - List all seats
-reserve <seat_id> <name>  - Reserve a seat
-cancel <seat_id> [name]   - Cancel a reservation
-status <seat_id>          - Show seat status
-stats                     - Show summary stats
-help                      - Show this help
-exit                      - Exit the program"""
+list                               - List all seats
+reserve <seat_id> <name> [연령]    - Reserve a seat (연령: 성인/청소년/경로)
+cancel <seat_id> [name]            - Cancel a reservation
+status <seat_id>                   - Show seat status
+stats                              - Show summary stats
+help                               - Show this help
+exit                               - Exit the program"""
 
 
 def run_cli():
@@ -37,8 +37,10 @@ def run_cli():
                     _print_seat(seat_id, name)
             elif command == "reserve":
                 _require_args(command, args, 2)
-                seat_id, name = store.reserve(int(args[0]), args[1])
-                _print_seat(seat_id, name)
+                # 3번째 인자(연령대)가 입력되지 않으면 기본값 '성인' 적용
+                age_type = args[2] if len(args) > 2 else "성인"
+                seat_id, data = store.reserve(int(args[0]), args[1], age_type)
+                _print_seat(seat_id, data)
             elif command == "cancel":
                 _require_args(command, args, 1)
                 name = args[1] if len(args) > 1 else None
@@ -50,8 +52,9 @@ def run_cli():
                 _print_seat(seat_id, name)
             elif command == "stats":
                 stats = store.stats()
+                # 통계 출력에 총매출액 추가
                 print(
-                    "Total: {total}, Reserved: {reserved}, Available: {available}".format(
+                    "Total: {total}, Reserved: {reserved}, Available: {available}, Revenue: {revenue}원".format(
                         **stats
                     )
                 )
@@ -61,8 +64,12 @@ def run_cli():
             print(f"Error: {exc}")
 
 
-def _print_seat(seat_id, name):
-    label = f"reserved by {name}" if name else "available"
+def _print_seat(seat_id, data):
+    # data가 단순 문자열이 아니라 딕셔너리로 들어옴
+    if data is None:
+        label = "available"
+    else:
+        label = f"reserved by {data['name']} ({data['age_type']} - {data['price']}원)"
     print(f"Seat {seat_id}: {label}")
 
 
