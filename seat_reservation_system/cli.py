@@ -7,6 +7,7 @@ reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
+swap <seat_id_a> <seat_id_b> - Swap reservations between two seats
 help                      - Show this help
 exit                      - Exit the program"""
 
@@ -55,6 +56,12 @@ def run_cli():
                         **stats
                     )
                 )
+            elif command == "swap":
+                _require_args(command, args, 2)
+                (seat_id_a, name_a), (seat_id_b, name_b) = store.swap(int(args[0]), int(args[1]))
+                print("Swapped successfully.")
+                _print_seat(seat_id_a, name_a)
+                _print_seat(seat_id_b, name_b)
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:
