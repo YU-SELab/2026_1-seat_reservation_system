@@ -7,6 +7,7 @@ reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
+find-quiet                - Find seats with no reserved neighbors
 help                      - Show this help
 exit                      - Exit the program"""
 
@@ -55,6 +56,12 @@ def run_cli():
                         **stats
                     )
                 )
+            elif command == "find-quiet":
+                quiet_ids = store.find_quiet_seats()
+                if not quiet_ids:
+                    print("No quiet seats available (all available seats have neighbors).")
+                else:
+                    print(f"Quiet seats (no neighbors): {', '.join(map(str, quiet_ids))}")
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:
