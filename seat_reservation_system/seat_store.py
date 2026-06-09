@@ -33,3 +33,26 @@ class SeatStore:
         if seat_id not in self._seats:
             raise ValueError("Seat does not exist.")
         return self._seats[seat_id]
+
+    def change_seat(self, name, old_seat_id, new_seat_id):
+        current = self._get(old_seat_id)
+
+        if current != name:
+            raise ValueError(
+                "The seat is not reserved by the specified user."
+            )
+
+        if old_seat_id == new_seat_id:
+            raise ValueError(
+                "New seat must be different from current seat."
+            )
+
+        if self._get(new_seat_id) is not None:
+            raise ValueError(
+                "New seat is already reserved."
+            )
+
+        self._seats[old_seat_id] = None
+        self._seats[new_seat_id] = name
+
+        return old_seat_id, new_seat_id, name
