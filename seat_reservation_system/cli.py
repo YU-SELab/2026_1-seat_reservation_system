@@ -39,6 +39,13 @@ def run_cli():
                 _require_args(command, args, 2)
                 seat_id, name = store.reserve(int(args[0]), args[1])
                 _print_seat(seat_id, name)
+
+            elif command == "random":
+                # random <name> : 빈 좌석 하나를 무작위로 자동 예약
+                _require_args(command, args, 1)
+                seat_id, name = store.reserve_random(args[0])
+                _print_seat(seat_id, name)
+
             elif command == "cancel":
                 _require_args(command, args, 1)
                 name = args[1] if len(args) > 1 else None
