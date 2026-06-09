@@ -4,6 +4,7 @@ from seat_reservation_system.seats import SEAT_IDS
 HELP_TEXT = """Commands:
 list                      - List all seats
 reserve <seat_id> <name>  - Reserve a seat
+transfer <seat_id> <old_name> <new_name> - Transfer seat (좌석 양도 기능)
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
@@ -39,6 +40,20 @@ def run_cli():
                 _require_args(command, args, 2)
                 seat_id, name = store.reserve(int(args[0]), args[1])
                 _print_seat(seat_id, name)
+
+            # [추가] 양도 명령어 처리 부분
+            elif command == "transfer":
+                # 인자가 3개(좌석번호, 기존이름, 새이름) 들어와야 함
+                _require_args(command, args, 3 )
+                
+                s_id = int(args[0])
+                name1 = args[1]
+                name2 = args[2]
+                
+                #  변경하고 확인 메시지 출력
+                seat_id, old_name, new_name = store.transfer(s_id, name1, name2)
+                print(f"좌석 {seat_id}번 예약이 {old_name}에서 {new_name}(으)로 성공적으로 양도되었습니다.")
+
             elif command == "cancel":
                 _require_args(command, args, 1)
                 name = args[1] if len(args) > 1 else None
