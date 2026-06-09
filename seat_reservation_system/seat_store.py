@@ -12,6 +12,22 @@ class SeatStore:
         self._seats[seat_id] = name
         return seat_id, name
 
+    # [과제 추가 기능] 좌석 양도 (기존 예약을 취소하지 않고 한 번에 변경)
+    def transfer(self, seat_id, old_name, new_name):
+        current_user = self._get(seat_id)
+        
+        # 빈 자리인지 확인 (빈 자리면 양도 불가)
+        if current_user == None:
+            raise ValueError("해당 좌석은 빈 자리라서 양도할 수 없습니다.")
+            
+        # 입력한 기존 예약자 이름이 현재 예약자와 맞는지 확인
+        if current_user != old_name:
+            raise ValueError("기존 예약자 이름이 일치하지 않습니다.")
+        
+        # 조건을 통과하면 새로운 사람으로 예약자 덮어쓰기
+        self._seats[seat_id] = new_name
+        
+        return seat_id, old_name, new_name
     def cancel(self, seat_id, name=None):
         current = self._get(seat_id)
         if current is None:
