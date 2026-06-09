@@ -30,6 +30,7 @@ flowchart LR
 - 좌석 예약
 - 예약 취소
 - 특정 좌석 상태 확인
+- 예약자 이름으로 예약 좌석 검색
 - 예약 통계 조회
 - 인메모리 기반 좌석 관리
 
@@ -47,6 +48,7 @@ python -m seat_reservation_system.main
 seat> list
 seat> reserve 3 Alex
 seat> status 3
+seat> find Alex
 seat> cancel 3 Alex
 seat> stats
 ```
@@ -59,6 +61,7 @@ seat> stats
 | `reserve <seat_id> <name>` | 특정 좌석을 예약합니다.             |
 | `cancel <seat_id> [name]`  | 특정 좌석의 예약을 취소합니다.      |
 | `status <seat_id>`         | 특정 좌석의 예약 상태를 확인합니다. |
+| `find <name>`              | 예약자 이름으로 좌석을 검색합니다.  |
 | `stats`                    | 전체 좌석 예약 통계를 확인합니다.   |
 | `help`                     | 사용 가능한 명령어를 출력합니다.    |
 | `exit`                     | 프로그램을 종료합니다.              |
@@ -90,7 +93,6 @@ Seat Reservation System CLI는 기본적인 좌석 예약 흐름을 구현한 �
 - A/B/C 구역 같은 좌석 구역 관리
 - VIP석, 일반석 같은 좌석 등급
 - 좌석 등급별 가격 계산
-- 예약자 이름 검색
 - 예약 내역 파일 저장
 - CSV 또는 JSON 내보내기
 - 여러 좌석 동시 예약
@@ -108,7 +110,6 @@ Seat Reservation System CLI는 기본적인 좌석 예약 흐름을 구현한 �
 
 - 🪑 좌석 구역 기능 추가
 - 🎫 좌석 등급과 가격 계산 구현
-- 🔎 예약자 이름 검색 기능 추가
 - 💾 예약 내역 CSV/JSON 저장
 - 🛠️ 입력 오류 메시지 개선
 - 🧪 예약, 취소, 상태 조회 테스트 보강
