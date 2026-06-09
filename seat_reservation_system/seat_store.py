@@ -5,6 +5,13 @@ class SeatStore:
     def list_seats(self):
         return self._seats.items()
 
+    def search_by_name(self, name):
+        return [
+            seat_id
+            for seat_id, reserved_name in self._seats.items()
+            if reserved_name is not None and name.lower() in reserved_name.lower()
+        ] 
+
     def reserve(self, seat_id, name):
         current = self._get(seat_id)
         if current is not None:
