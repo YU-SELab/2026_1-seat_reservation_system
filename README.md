@@ -27,10 +27,11 @@ flowchart LR
 ## ✨ Features
 
 - 전체 좌석 목록 조회
-- 좌석 예약
-- 예약 취소
-- 특정 좌석 상태 확인
-- 예약 통계 조회
+- 좌석 예약 (날짜 지정 가능, 기본값: 오늘)
+- 예약 취소 (날짜 지정 가능, 기본값: 오늘)
+- 특정 좌석 상태 확인 (날짜 지정 가능)
+- 예약 통계 조회 (날짜 지정 가능)
+- 동일 좌석을 날짜별로 독립적으로 예약 가능
 - 인메모리 기반 좌석 관리
 
 ## 🚀 Quick Start
@@ -46,22 +47,39 @@ python -m seat_reservation_system.main
 ```text
 seat> list
 seat> reserve 3 Alex
-seat> status 3
+seat> reserve 3 Mina 2026-07-02
+seat> status 3 2026-07-02
 seat> cancel 3 Alex
-seat> stats
+seat> stats 2026-07-02
 ```
 
 ## 🧭 Commands
 
-| Command                    | Description                         |
-| -------------------------- | ----------------------------------- |
-| `list`                     | 전체 좌석 목록을 조회합니다.        |
-| `reserve <seat_id> <name>` | 특정 좌석을 예약합니다.             |
-| `cancel <seat_id> [name]`  | 특정 좌석의 예약을 취소합니다.      |
-| `status <seat_id>`         | 특정 좌석의 예약 상태를 확인합니다. |
-| `stats`                    | 전체 좌석 예약 통계를 확인합니다.   |
-| `help`                     | 사용 가능한 명령어를 출력합니다.    |
-| `exit`                     | 프로그램을 종료합니다.              |
+| Command                                    | Description                                              |
+| ------------------------------------------ | -------------------------------------------------------- |
+| `list [YYYY-MM-DD]`                        | 전체 좌석 목록을 조회합니다. (기본값: 오늘)              |
+| `reserve <seat_id> <name> [YYYY-MM-DD]`    | 특정 좌석을 예약합니다. (기본값: 오늘)                   |
+| `cancel <seat_id> [name] [YYYY-MM-DD]`     | 특정 좌석의 예약을 취소합니다. (기본값: 오늘)            |
+| `status <seat_id> [YYYY-MM-DD]`            | 특정 좌석의 예약 상태를 확인합니다. (기본값: 오늘)       |
+| `stats [YYYY-MM-DD]`                       | 전체 좌석 예약 통계를 확인합니다. (기본값: 오늘)         |
+| `help`                                     | 사용 가능한 명령어를 출력합니다.                         |
+| `exit`                                     | 프로그램을 종료합니다.                                   |
+
+날짜를 지정하면 같은 좌석을 다른 날짜에 서로 다른 예약자가 사용할 수 있습니다.
+
+```text
+seat> reserve 3 Alex 2026-07-01
+Seat 3: reserved by Alex
+
+seat> reserve 3 Mina 2026-07-02
+Seat 3: reserved by Mina
+
+seat> status 3 2026-07-01
+Seat 3: reserved by Alex
+
+seat> status 3 2026-07-02
+Seat 3: reserved by Mina
+```
 
 ## ✅ Test
 
