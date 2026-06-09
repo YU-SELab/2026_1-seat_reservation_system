@@ -4,6 +4,7 @@ from seat_reservation_system.seats import SEAT_IDS
 HELP_TEXT = """Commands:
 list                      - List all seats
 reserve <seat_id> <name>  - Reserve a seat
+reserve_adjacent <start_id> <end_id> <name> - Reserve adjacent seats
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
@@ -39,6 +40,16 @@ def run_cli():
                 _require_args(command, args, 2)
                 seat_id, name = store.reserve(int(args[0]), args[1])
                 _print_seat(seat_id, name)
+            elif command == "reserve_adjacent":
+                _require_args(command, args, 3)
+                start_seat_id = int(args[0])
+                end_seat_id = int(args[1])
+                reserver_name = args[2]
+                # 시작 좌석부터 끝 좌석까지 한 번에 예약합니다.
+                for seat_id, name in store.reserve_adjacent_seats(
+                    start_seat_id, end_seat_id, reserver_name
+                ):
+                    _print_seat(seat_id, name)
             elif command == "cancel":
                 _require_args(command, args, 1)
                 name = args[1] if len(args) > 1 else None

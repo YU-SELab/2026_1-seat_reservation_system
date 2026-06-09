@@ -11,6 +11,22 @@ class SeatStore:
             raise ValueError("Seat is already reserved.")
         self._seats[seat_id] = name
         return seat_id, name
+    
+    def reserve_adjacent_seats(self, start_seat_id, end_seat_id, reserver_name):
+        # 시작 번호가 끝 좌석 번호보다 크면 올바른 범위가 아닙니다.
+        if start_seat_id > end_seat_id:
+            raise ValueError("Start seat must be less than or equal to end seat.")
+        adjacent_seat_ids = range(start_seat_id, end_seat_id + 1)
+        # 이미 예약된 좌석이 있으면 예약을 중단합니다.
+        for checking_seat_id in adjacent_seat_ids:
+            if self._get(checking_seat_id) is not None:
+                raise ValueError("Some of the selected seats are already reserved.")
+        reserved_seats = []
+        # 좌석이 비어있으면 예약합니다.
+        for reserving_seat_id in adjacent_seat_ids:
+            self._seats[reserving_seat_id] = reserver_name
+            reserved_seats.append((reserving_seat_id, reserver_name))
+        return reserved_seats
 
     def cancel(self, seat_id, name=None):
         current = self._get(seat_id)
