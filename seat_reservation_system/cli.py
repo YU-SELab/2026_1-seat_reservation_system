@@ -6,6 +6,7 @@ list                      - List all seats
 reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
+change <name> <old> <new> - Change reserved seat
 stats                     - Show summary stats
 help                      - Show this help
 exit                      - Exit the program"""
@@ -48,6 +49,20 @@ def run_cli():
                 _require_args(command, args, 1)
                 seat_id, name = store.status(int(args[0]))
                 _print_seat(seat_id, name)
+            elif command == "change":
+                _require_args(command, args, 3)
+                name = args[0]
+                old_seat = int(args[1])
+                new_seat = int(args[2])
+                old_seat, new_seat, name = store.change_seat(
+                    name,
+                    old_seat,
+                    new_seat
+                )
+                print(
+                    f"{name}'s reservation moved "
+                    f"from seat {old_seat} to seat {new_seat}"
+                )
             elif command == "stats":
                 stats = store.stats()
                 print(
