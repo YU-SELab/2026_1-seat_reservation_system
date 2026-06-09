@@ -4,6 +4,7 @@ from seat_reservation_system.seats import SEAT_IDS
 HELP_TEXT = """Commands:
 list                      - List all seats
 reserve <seat_id> <name>  - Reserve a seat
+summary                   - Show reservation summary
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
@@ -48,6 +49,17 @@ def run_cli():
                 _require_args(command, args, 1)
                 seat_id, name = store.status(int(args[0]))
                 _print_seat(seat_id, name)
+            elif command == "summary":
+                summary = store.get_reservation_summary()
+
+                if not summary:
+                    print("No reservations found.")
+                else:
+                    for customer, reserved_count in summary.items():
+                        print(
+                             f"Customer {customer} reserved "
+                             f"{reserved_count} seat(s)."
+                        )
             elif command == "stats":
                 stats = store.stats()
                 print(

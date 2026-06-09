@@ -23,6 +23,20 @@ class SeatStore:
 
     def status(self, seat_id):
         return seat_id, self._get(seat_id)
+    
+    def get_reservation_summary(self):
+        customer_summary = {}
+
+        for seat_id, customer in self._seats.items():
+            if customer is None:
+                continue
+
+            if customer not in customer_summary:
+                customer_summary[customer] = 1
+            else:
+                customer_summary[customer] += 1
+
+        return customer_summary
 
     def stats(self):
         reserved = sum(1 for name in self._seats.values() if name)
