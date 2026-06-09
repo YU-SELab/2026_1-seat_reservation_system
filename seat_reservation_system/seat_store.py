@@ -33,3 +33,28 @@ class SeatStore:
         if seat_id not in self._seats:
             raise ValueError("Seat does not exist.")
         return self._seats[seat_id]
+
+def get_zone(self, seat_id):
+        try:
+            sid = int(seat_id)
+            if 1 <= sid <= 5:
+                return "VIP"
+            else:
+                return "General"
+        except ValueError:
+            return "General"
+
+    def zone_stats(self):
+        stats = {
+            "VIP": {"total": 0, "reserved": 0},
+            "General": {"total": 0, "reserved": 0}
+        }
+        
+        for seat_id, name in self._seats.items():
+            zone = self.get_zone(seat_id)
+            if zone in stats:
+                stats[zone]["total"] += 1
+                if name is not None:
+                    stats[zone]["reserved"] += 1
+                    
+        return stats

@@ -7,6 +7,7 @@ reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
+zones                     - Show zone-specific stats
 help                      - Show this help
 exit                      - Exit the program"""
 
@@ -55,6 +56,12 @@ def run_cli():
                         **stats
                     )
                 )
+                elif command == "zones":
+                z_stats = store.zone_stats()
+                print("\n=== Zone-specific Statistics ===")
+                for zone, info in z_stats.items():
+                    available = info["total"] - info["reserved"]
+                    print(f"[{zone} Zone] Total: {info['total']}, Reserved: {info['reserved']}, Available: {available}")
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:
