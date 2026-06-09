@@ -29,6 +29,16 @@ class SeatStore:
         total = len(self._seats)
         return {"total": total, "reserved": reserved, "available": total - reserved}
 
+    def export_reservations(self):
+        return [
+            {
+                "seat_id": seat_id,
+                "reserved": name is not None,
+                "reserved_by": name or "",
+            }
+            for seat_id, name in self._seats.items()
+        ]
+
     def _get(self, seat_id):
         if seat_id not in self._seats:
             raise ValueError("Seat does not exist.")
