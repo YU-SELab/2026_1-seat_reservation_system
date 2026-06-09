@@ -7,6 +7,7 @@ reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
+export                    - Export seat status as a Markdown table
 help                      - Show this help
 exit                      - Exit the program"""
 
@@ -55,6 +56,10 @@ def run_cli():
                         **stats
                     )
                 )
+            elif command == "export":
+                print("\n--- Copy the Markdown below ---")
+                print(store.export_as_markdown())
+                print("--- End of Markdown ---\n")
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:

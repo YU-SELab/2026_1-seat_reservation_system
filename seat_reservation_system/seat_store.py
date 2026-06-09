@@ -33,3 +33,13 @@ class SeatStore:
         if seat_id not in self._seats:
             raise ValueError("Seat does not exist.")
         return self._seats[seat_id]
+
+    def export_as_markdown(self):
+        """Returns the current reservation status as a Markdown table string."""
+        md = "| Seat ID | Status | Reserved By |\n"
+        md += "| :--- | :--- | :--- |\n"
+        for s_id, name in sorted(self._seats.items()):
+            status = "🔴 Reserved" if name else "🟢 Available"
+            reserver = name if name else "-"
+            md += f"| {s_id} | {status} | {reserver} |\n"
+        return md
