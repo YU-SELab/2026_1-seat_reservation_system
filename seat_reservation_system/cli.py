@@ -52,9 +52,15 @@ def run_cli():
                 stats = store.stats()
                 print(
                     "Total: {total}, Reserved: {reserved}, Available: {available}".format(
-                        **stats
-                    )
-                )
+                        **stats))
+            elif command == "search":
+                _require_args(command, args, 1)
+                name = args[0]
+                found = store.search_by_name(name)
+                if found:
+                    print("Seats reserved by {}: {}".format(name, ", ".join(map(str, found))))
+                else:
+                    print("No reservations found for {}.".format(name))
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:
@@ -69,3 +75,5 @@ def _print_seat(seat_id, name):
 def _require_args(command, args, count):
     if len(args) < count:
         raise ValueError(f"Usage: {command} requires {count} argument(s).")
+
+
