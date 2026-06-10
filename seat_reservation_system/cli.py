@@ -3,6 +3,7 @@ from seat_reservation_system.seats import SEAT_IDS
 
 HELP_TEXT = """Commands:
 list                      - List all seats
+find <name>               - Find seat number by name
 reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
@@ -35,6 +36,20 @@ def run_cli():
             if command == "list":
                 for seat_id, name in store.list_seats():
                     _print_seat(seat_id, name)
+            elif command == "find":
+                _require_args(command, args, 1)
+                search_name = args[0]
+                found = False
+                
+                for seat_id, name in store.list_seats():
+                    if name == search_name:
+                        print(f"Name '{search_name}' has reserved Seat {seat_id}.")
+                        found = True
+                        break
+                
+                if not found:
+                    print(f"No reservation found for name '{search_name}'.")
+                    
             elif command == "reserve":
                 _require_args(command, args, 2)
                 seat_id, name = store.reserve(int(args[0]), args[1])
