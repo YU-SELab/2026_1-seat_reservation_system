@@ -1,0 +1,219 @@
+diff --git a/.gitignore b/.gitignore
+index c3a9323..617b826 100755
+--- a/.gitignore
++++ b/.gitignore
+@@ -185,3 +185,6 @@ Dockerfile
+ 
+ 
+ 
++
++# 좌석 예약 저장 파일 (런타임 생성물)
++reservations.json
+diff --git a/README.md b/README.md
+index bef71fc..a05c4ff 100755
+--- a/README.md
++++ b/README.md
+@@ -31,6 +31,7 @@ flowchart LR
+ - 예약 취소
+ - 특정 좌석 상태 확인
+ - 예약 통계 조회
++- 예약 내역 JSON 저장 및 불러오기 (종료 후에도 예약 유지)
+ - 인메모리 기반 좌석 관리
+ 
+ ## 🚀 Quick Start
+@@ -60,6 +61,8 @@ seat> stats
+ | `cancel <seat_id> [name]`  | 특정 좌석의 예약을 취소합니다.      |
+ | `status <seat_id>`         | 특정 좌석의 예약 상태를 확인합니다. |
+ | `stats`                    | 전체 좌석 예약 통계를 확인합니다.   |
++| `save [file]`              | 예약 내역을 JSON 파일로 저장합니다. |
++| `load [file]`              | JSON 파일에서 예약 내역을 불러옵니다. |
+ | `help`                     | 사용 가능한 명령어를 출력합니다.    |
+ | `exit`                     | 프로그램을 종료합니다.              |
+ 
+diff --git a/seat_reservation_system/cli.py b/seat_reservation_system/cli.py
+index d893c18..a22947d 100644
+--- a/seat_reservation_system/cli.py
++++ b/seat_reservation_system/cli.py
+@@ -1,5 +1,10 @@
+ from seat_reservation_system.seat_store import SeatStore
+ from seat_reservation_system.seats import SEAT_IDS
++from seat_reservation_system.storage import (
++    DEFAULT_PATH,
++    load_reservations,
++    save_reservations,
++)
+ 
+ HELP_TEXT = """Commands:
+ list                      - List all seats
+@@ -7,12 +12,20 @@ reserve <seat_id> <name>  - Reserve a seat
+ cancel <seat_id> [name]   - Cancel a reservation
+ status <seat_id>          - Show seat status
+ stats                     - Show summary stats
++save [file]               - Save reservations to a JSON file
++load [file]               - Load reservations from a JSON file
+ help                      - Show this help
+ exit                      - Exit the program"""
+ 
+ 
+ def run_cli():
+     store = SeatStore(SEAT_IDS)
++    # 시작할 때 저장된 예약 파일이 있으면 불러와 이전 상태를 복원합니다.
++    try:
++        if load_reservations(store):
++            print(f"Loaded saved reservations from {DEFAULT_PATH}.")
++    except (OSError, ValueError) as exc:
++        print(f"Warning: could not load reservations: {exc}")
+     print("Seat Reservation System CLI")
+     print("Type 'help' to see available commands.")
+     while True:
+@@ -39,11 +52,14 @@ def run_cli():
+                 _require_args(command, args, 2)
+                 seat_id, name = store.reserve(int(args[0]), args[1])
+                 _print_seat(seat_id, name)
++                # 예약이 바뀔 때마다 자동으로 저장해 종료 후에도 유지되게 합니다.
++                save_reservations(store)
+             elif command == "cancel":
+                 _require_args(command, args, 1)
+                 name = args[1] if len(args) > 1 else None
+                 seat_id, name = store.cancel(int(args[0]), name)
+                 _print_seat(seat_id, name)
++                save_reservations(store)
+             elif command == "status":
+                 _require_args(command, args, 1)
+                 seat_id, name = store.status(int(args[0]))
+@@ -55,9 +71,19 @@ def run_cli():
+                         **stats
+                     )
+                 )
++            elif command == "save":
++                path = args[0] if args else DEFAULT_PATH
++                save_reservations(store, path)
++                print(f"Saved reservations to {path}.")
++            elif command == "load":
++                path = args[0] if args else DEFAULT_PATH
++                if load_reservations(store, path):
++                    print(f"Loaded reservations from {path}.")
++                else:
++                    print(f"No saved file found at {path}.")
+             else:
+                 print("Unknown command. Type 'help' for commands.")
+-        except ValueError as exc:
++        except (ValueError, OSError) as exc:
+             print(f"Error: {exc}")
+ 
+ 
+diff --git a/seat_reservation_system/seat_store.py b/seat_reservation_system/seat_store.py
+index 09d428c..b9a26b7 100644
+--- a/seat_reservation_system/seat_store.py
++++ b/seat_reservation_system/seat_store.py
+@@ -29,6 +29,16 @@ class SeatStore:
+         total = len(self._seats)
+         return {"total": total, "reserved": reserved, "available": total - reserved}
+ 
++    def to_dict(self):
++        # JSON 키는 문자열이어야 하므로 좌석 번호를 문자열로 바꿔 저장합니다.
++        return {"seats": {str(seat_id): name for seat_id, name in self._seats.items()}}
++
++    def load_dict(self, data):
++        # 저장된 좌석 정보를 현재 좌석 상태로 되돌립니다.
++        # (문자열 키로 저장된 좌석 번호를 다시 정수로 변환)
++        seats = data.get("seats", {})
++        self._seats = {int(seat_id): name for seat_id, name in seats.items()}
++
+     def _get(self, seat_id):
+         if seat_id not in self._seats:
+             raise ValueError("Seat does not exist.")
+diff --git a/seat_reservation_system/storage.py b/seat_reservation_system/storage.py
+new file mode 100644
+index 0000000..a51720a
+--- /dev/null
++++ b/seat_reservation_system/storage.py
+@@ -0,0 +1,29 @@
++import json
++import os
++
++# 예약 내역을 저장/불러올 기본 파일 경로.
++DEFAULT_PATH = "reservations.json"
++
++
++def save_reservations(store, path=DEFAULT_PATH):
++    """현재 예약 상태를 JSON 파일로 저장합니다.
++
++    store.to_dict()로 직렬화한 좌석 정보를 사람이 읽기 쉬운 형태로 씁니다.
++    한글 이름이 깨지지 않도록 ensure_ascii=False로 저장합니다.
++    """
++    with open(path, "w", encoding="utf-8") as f:
++        json.dump(store.to_dict(), f, ensure_ascii=False, indent=2)
++
++
++def load_reservations(store, path=DEFAULT_PATH):
++    """JSON 파일에서 예약 상태를 불러와 store에 반영합니다.
++
++    파일이 없으면 아무 것도 하지 않고 False를 돌려줍니다.
++    성공적으로 불러오면 True를 돌려줍니다.
++    """
++    if not os.path.exists(path):
++        return False
++    with open(path, "r", encoding="utf-8") as f:
++        data = json.load(f)
++    store.load_dict(data)
++    return True
+diff --git a/tests/unit/test_storage.py b/tests/unit/test_storage.py
+new file mode 100644
+index 0000000..e9b611e
+--- /dev/null
++++ b/tests/unit/test_storage.py
+@@ -0,0 +1,53 @@
++import json
++
++from seat_reservation_system.seat_store import SeatStore
++from seat_reservation_system.storage import load_reservations, save_reservations
++
++
++def test_to_dict_and_load_dict_round_trip():
++    store = SeatStore([1, 2, 3])
++    store.reserve(1, "Alex")
++    store.reserve(3, "Mina")
++
++    restored = SeatStore([1, 2, 3])
++    restored.load_dict(store.to_dict())
++
++    assert restored.status(1) == (1, "Alex")
++    assert restored.status(2) == (2, None)
++    assert restored.status(3) == (3, "Mina")
++
++
++def test_save_and_load_reservations_round_trip(tmp_path):
++    path = tmp_path / "reservations.json"
++    store = SeatStore([1, 2])
++    store.reserve(2, "Mina")
++    save_reservations(store, str(path))
++
++    assert path.exists()
++
++    restored = SeatStore([1, 2])
++    loaded = load_reservations(restored, str(path))
++
++    assert loaded is True
++    assert restored.status(2) == (2, "Mina")
++    assert restored.stats() == {"total": 2, "reserved": 1, "available": 1}
++
++
++def test_load_missing_file_returns_false(tmp_path):
++    path = tmp_path / "does_not_exist.json"
++    store = SeatStore([1, 2])
++
++    assert load_reservations(store, str(path)) is False
++    # 파일이 없으면 기존 상태가 그대로 유지되어야 합니다.
++    assert store.stats()["reserved"] == 0
++
++
++def test_saved_file_is_valid_json_with_korean_name(tmp_path):
++    path = tmp_path / "reservations.json"
++    store = SeatStore([1, 2, 3])
++    store.reserve(1, "민수")
++    save_reservations(store, str(path))
++
++    data = json.loads(path.read_text(encoding="utf-8"))
++    assert data["seats"]["1"] == "민수"
++    assert data["seats"]["2"] is None
