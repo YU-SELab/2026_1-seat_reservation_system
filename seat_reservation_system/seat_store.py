@@ -28,6 +28,21 @@ class SeatStore:
         reserved = sum(1 for name in self._seats.values() if name)
         total = len(self._seats)
         return {"total": total, "reserved": reserved, "available": total - reserved}
+    
+    def seat_map(self):
+        lines = []
+        current_line = []
+        for seat_id, name in self._seats.items():
+            #예약된 좌석은 X, 빈 좌석은 좌석 번호로 표시합니다.
+            text = "X" if name else str(seat_id)
+            current_line.append(f"[{text}]")
+            #좌석 10개마다 한 줄로 출력합니다.
+            if len(current_line) == 10:
+                lines.append(" ".join(current_line))
+                current_line = []
+        if current_line:
+            lines.append(" ".join(current_line))
+        return lines
 
     def _get(self, seat_id):
         if seat_id not in self._seats:
