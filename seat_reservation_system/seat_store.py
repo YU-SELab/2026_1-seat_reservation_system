@@ -21,6 +21,13 @@ class SeatStore:
         self._seats[seat_id] = None
         return seat_id, None
 
+    def find_by_name(self, name):
+        return [
+            (seat_id, reserved_name)
+            for seat_id, reserved_name in self._seats.items()
+            if reserved_name == name
+        ]
+
     def status(self, seat_id):
         return seat_id, self._get(seat_id)
 

@@ -1,5 +1,5 @@
-from seat_reservation_system.seat_store import SeatStore
-from seat_reservation_system.seats import SEAT_IDS
+from seat_store import SeatStore
+from seats import SEAT_IDS
 
 HELP_TEXT = """Commands:
 list                      - List all seats
@@ -8,7 +8,8 @@ cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
 help                      - Show this help
-exit                      - Exit the program"""
+exit                      - Exit the program
+find <name>               - Find reservation by name"""
 
 
 def run_cli():
@@ -55,6 +56,16 @@ def run_cli():
                         **stats
                     )
                 )
+            elif command == "find":
+                _require_args(command, args, 1)
+
+                result = store.find_by_name(args[0])
+
+                if not result:
+                    print("No reservations found.")
+                else:
+                    for seat_id, name in result:
+                        _print_seat(seat_id, name)
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:

@@ -1,4 +1,4 @@
-from seat_reservation_system.cli import run_cli
+from cli import run_cli
 
 
 def main() -> None:
