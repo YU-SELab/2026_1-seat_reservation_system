@@ -104,4 +104,8 @@ def _print_seat(seat_id, info):
 
 def _require_args(command, args, count):
     if len(args) < count:
+<<<<<<< HEAD
         raise ValueError(f"Usage: {command} requires at least {count} arguments.")
+=======
+        raise ValueError(f"Usage: {command} requires at least {count} arguments.")
+>>>>>>> d2f8069410df4fcd8ca5f8e29795c8b90d731f02
