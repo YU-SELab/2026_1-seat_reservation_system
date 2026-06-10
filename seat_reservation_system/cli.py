@@ -7,6 +7,7 @@ reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
+map                       - Show seat map
 help                      - Show this help
 exit                      - Exit the program"""
 
@@ -55,6 +56,9 @@ def run_cli():
                         **stats
                     )
                 )
+            elif command == "map":
+                for line in store.seat_map():
+                    print(line)
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:
