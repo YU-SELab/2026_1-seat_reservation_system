@@ -8,7 +8,8 @@ cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
 help                      - Show this help
-exit                      - Exit the program"""
+exit                      - Exit the program
+search <name>             - Search seats by name"""
 
 
 def run_cli():
@@ -55,6 +56,15 @@ def run_cli():
                         **stats
                     )
                 )
+            elif command == "search":
+                _require_args(command, args, 1)
+                results = store.search_by_name(args[0])
+                if not results:
+                    print(f"No reservations found for '{args[0]}'.")
+                else:
+                    for seat_id, name in results:
+                        _print_seat(seat_id, name)
+
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:
