@@ -5,6 +5,13 @@ class SeatStore:
     def list_seats(self):
         return self._seats.items()
 
+    def available_seats(self):
+        return [
+            seat_id
+            for seat_id, name in self._seats.items()
+            if name is None
+        ]
+
     def reserve(self, seat_id, name):
         current = self._get(seat_id)
         if current is not None:
