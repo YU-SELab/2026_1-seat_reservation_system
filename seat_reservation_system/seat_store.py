@@ -19,6 +19,20 @@ class SeatStore:
         self._seats[seat_id] = name
         return seat_id, name
 
+    def auto_reserve(self, name):
+        if self._count_reserved_by(name) >= MAX_RESERVATIONS_PER_USER:
+            raise ValueError(
+                f"1인당 최대 {MAX_RESERVATIONS_PER_USER}석까지만 예약할 수 있습니다."
+            )
+
+        available_seats = [seat_id for seat_id, reserved_name in self._seats.items() if reserved_name is None]
+        if not available_seats:
+            raise ValueError("예약 가능한 좌석이 없습니다.")
+
+        seat_id = min(available_seats)
+        self._seats[seat_id] = name
+        return seat_id, name
+
     def cancel(self, seat_id, name=None):
         current = self._get(seat_id)
         if current is None:
