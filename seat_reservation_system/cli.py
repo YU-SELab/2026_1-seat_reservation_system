@@ -1,40 +1,50 @@
 from seat_reservation_system.seat_store import SeatStore
 from seat_reservation_system.seats import SEAT_IDS
 
+
 HELP_TEXT = """Commands:
-list                      - List all seats
-reserve <seat_id> <name>  - Reserve a seat
-cancel <seat_id> [name]   - Cancel a reservation
-status <seat_id>          - Show seat status
-stats                     - Show summary stats
-help                      - Show this help
-exit                      - Exit the program"""
+list - List all seats
+available - List available seats only
+reserve <seat_id> <name> - Reserve a seat
+cancel <seat_id> [name] - Cancel a reservation
+status <seat_id> - Show seat status
+stats - Show summary stats
+help - Show this help
+exit - Exit the program"""
 
 
 def run_cli():
     store = SeatStore(SEAT_IDS)
+
     print("Seat Reservation System CLI")
     print("Type 'help' to see available commands.")
+
     while True:
         try:
             raw = input("seat> ").strip()
         except EOFError:
             print()
             break
+
         if not raw:
             continue
 
         parts = raw.split()
         command, args = parts[0].lower(), parts[1:]
+
         if command in {"exit", "quit"}:
             break
+
         if command == "help":
             print(HELP_TEXT)
             continue
+
         try:
             if command == "list":
                 for seat_id, name in store.list_seats():
                     _print_seat(seat_id, name)
+            elif command == "available":
+                _print_available_seats(store)
             elif command == "reserve":
                 _require_args(command, args, 2)
                 seat_id, name = store.reserve(int(args[0]), args[1])
@@ -64,6 +74,17 @@ def run_cli():
 def _print_seat(seat_id, name):
     label = f"reserved by {name}" if name else "available"
     print(f"Seat {seat_id}: {label}")
+
+
+def _print_available_seats(store):
+    available_seats = store.available_seats()
+
+    if not available_seats:
+        print("No available seats.")
+        return
+
+    for seat_id in available_seats:
+        _print_seat(seat_id, None)
 
 
 def _require_args(command, args, count):
