@@ -7,6 +7,7 @@ reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
+find <name>               - Find reservations by name
 help                      - Show this help
 exit                      - Exit the program"""
 
@@ -55,6 +56,16 @@ def run_cli():
                         **stats
                     )
                 )
+            elif command == "find":
+                _require_args(command, args, 1)
+
+                results = store.find_by_name(args[0])
+
+                if not results:
+                    print("No reservations found.")
+                else:
+                    for seat_id, name in results:
+                        _print_seat(seat_id, name)
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:
