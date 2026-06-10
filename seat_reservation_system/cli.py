@@ -6,6 +6,7 @@ list                      - List all seats
 reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
+update-name <seat_id> <old_name> <new_name> - Change reservation name
 stats                     - Show summary stats
 help                      - Show this help
 exit                      - Exit the program"""
@@ -47,6 +48,10 @@ def run_cli():
             elif command == "status":
                 _require_args(command, args, 1)
                 seat_id, name = store.status(int(args[0]))
+                _print_seat(seat_id, name)
+            elif command == "update-name":
+                _require_args(command, args, 3)
+                seat_id, name = store.change_name(int(args[0]), args[1], args[2])
                 _print_seat(seat_id, name)
             elif command == "stats":
                 stats = store.stats()
