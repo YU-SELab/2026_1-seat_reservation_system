@@ -3,7 +3,8 @@ from seat_reservation_system.seats import SEAT_IDS
 
 HELP_TEXT = """Commands:
 list                      - List all seats
-reserve <seat_id> <name>  - Reserve a seat
+reserve <seat_id> <name>  - Reserve a seat (max 4 seats per person)
+auto-reserve <name>       - Automatically reserve the smallest available seat
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
@@ -39,6 +40,10 @@ def run_cli():
                 _require_args(command, args, 2)
                 seat_id, name = store.reserve(int(args[0]), args[1])
                 _print_seat(seat_id, name)
+            elif command == "auto-reserve":
+                _require_args(command, args, 1)
+                seat_id, name = store.auto_reserve(args[0])
+                _print_seat(seat_id, name)
             elif command == "cancel":
                 _require_args(command, args, 1)
                 name = args[1] if len(args) > 1 else None
@@ -58,7 +63,7 @@ def run_cli():
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:
-            print(f"Error: {exc}")
+            print(f"예약 불가: {exc}")
 
 
 def _print_seat(seat_id, name):
