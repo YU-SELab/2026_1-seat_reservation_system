@@ -33,3 +33,10 @@ class SeatStore:
         if seat_id not in self._seats:
             raise ValueError("Seat does not exist.")
         return self._seats[seat_id]
+
+    def hold(self, seat_id, name, duration_minutes=5):
+        # 임시 좌석 선점 기능
+    def confirm_hold(self, seat_id, is_youth=False):
+        # 임시 좌석 예약을 정식 예약으로 전환해 주는 기능
+    def _cleanup_expired_holds(self):
+        # 시간 지난 임시 예약 자동 삭제 기능 
