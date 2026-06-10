@@ -27,7 +27,7 @@ flowchart LR
 ## ✨ Features
 
 - 전체 좌석 목록 조회
-- 좌석 예약
+- 좌석 예약 (여러 좌석을 한 번에 예약, 하나라도 안 되면 전부 예약 취소)
 - 예약 취소
 - 특정 좌석 상태 확인
 - 예약 통계 조회
@@ -46,6 +46,7 @@ python -m seat_reservation_system.main
 ```text
 seat> list
 seat> reserve 3 Alex
+seat> reserve 5,6,7 Mina
 seat> status 3
 seat> cancel 3 Alex
 seat> stats
@@ -56,7 +57,7 @@ seat> stats
 | Command                    | Description                         |
 | -------------------------- | ----------------------------------- |
 | `list`                     | 전체 좌석 목록을 조회합니다.        |
-| `reserve <seat_id> <name>` | 특정 좌석을 예약합니다.             |
+| `reserve <seat_id[,id...]> <name>` | 한 좌석 또는 여러 좌석을 예약합니다. 쉼표로 여러 좌석을 한 번에 예약하며, 하나라도 이미 예약돼 있으면 전부 예약하지 않습니다(부분 예약 방지). |
 | `cancel <seat_id> [name]`  | 특정 좌석의 예약을 취소합니다.      |
 | `status <seat_id>`         | 특정 좌석의 예약 상태를 확인합니다. |
 | `stats`                    | 전체 좌석 예약 통계를 확인합니다.   |

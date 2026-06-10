@@ -2,9 +2,9 @@ from seat_reservation_system.seat_store import SeatStore
 from seat_reservation_system.seats import SEAT_IDS
 
 HELP_TEXT = """Commands:
-list                      - List all seats
-reserve <seat_id> <name>  - Reserve a seat
-cancel <seat_id> [name]   - Cancel a reservation
+list                          - List all seats
+reserve <seat_id[,id...]> <name>  - Reserve one or more seats (all-or-nothing)
+cancel <seat_id> [name]       - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
 help                      - Show this help
@@ -37,8 +37,9 @@ def run_cli():
                     _print_seat(seat_id, name)
             elif command == "reserve":
                 _require_args(command, args, 2)
-                seat_id, name = store.reserve(int(args[0]), args[1])
-                _print_seat(seat_id, name)
+                seat_ids = _parse_seat_ids(args[0])
+                for seat_id, name in store.reserve_many(seat_ids, args[1]):
+                    _print_seat(seat_id, name)
             elif command == "cancel":
                 _require_args(command, args, 1)
                 name = args[1] if len(args) > 1 else None
@@ -69,3 +70,18 @@ def _print_seat(seat_id, name):
 def _require_args(command, args, count):
     if len(args) < count:
         raise ValueError(f"Usage: {command} requires {count} argument(s).")
+
+
+def _parse_seat_ids(raw):
+    seat_ids = []
+    for part in raw.split(","):
+        part = part.strip()
+        if not part:
+            continue
+        try:
+            seat_ids.append(int(part))
+        except ValueError:
+            raise ValueError(f"Invalid seat id: {part}")
+    if not seat_ids:
+        raise ValueError("No seat id given.")
+    return seat_ids
