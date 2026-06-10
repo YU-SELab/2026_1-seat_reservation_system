@@ -36,9 +36,32 @@ def run_cli():
                 for seat_id, name in store.list_seats():
                     _print_seat(seat_id, name)
             elif command == "reserve":
-                _require_args(command, args, 2)
-                seat_id, name = store.reserve(int(args[0]), args[1])
-                _print_seat(seat_id, name)
+                if len(args) < 2:
+                    print("Usage: reserve <seat_ids> <name>")
+                    continue
+
+                seat_part = args[0]
+                name = args[1]
+
+                seat_ids = [s.strip() for s in seat_part.split(",")]
+
+                success = []
+                failed = []
+
+                for seat_id in seat_ids:
+                    try:
+                        seat_id_int = int(seat_id)
+                        result_seat_id, result_name = store.reserve(seat_id_int, name)
+                        success.append(str(result_seat_id))
+                    except ValueError as exc:
+                        failed.append(str(seat_id))
+                        print(f"Failed seat {seat_id}: {exc}")
+
+                if success:
+                    print(f"Reserved seats: {', '.join(success)} for {name}")
+
+                if failed:
+                    print(f"Failed seats: {', '.join(failed)}")
             elif command == "cancel":
                 _require_args(command, args, 1)
                 name = args[1] if len(args) > 1 else None
