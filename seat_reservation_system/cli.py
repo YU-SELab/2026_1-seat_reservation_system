@@ -6,6 +6,7 @@ list                      - List all seats
 reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
+search <name>             - Search seats reserved by name
 stats                     - Show summary stats
 help                      - Show this help
 exit                      - Exit the program"""
@@ -48,6 +49,13 @@ def run_cli():
                 _require_args(command, args, 1)
                 seat_id, name = store.status(int(args[0]))
                 _print_seat(seat_id, name)
+            elif command == "search":
+                _require_args(command, args, 1)
+                results = store.search_by_name(args[0])
+                if results:
+                    print(f"'{args[0]}' 예약 좌석: {', '.join(str(s) for s in results)}")
+                else:
+                    print(f"'{args[0]}' 이름으로 예약된 좌석이 없습니다.")
             elif command == "stats":
                 stats = store.stats()
                 print(
