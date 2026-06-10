@@ -24,6 +24,17 @@ class SeatStore:
     def status(self, seat_id):
         return seat_id, self._get(seat_id)
 
+    def change_name(self, seat_id, old_name, new_name):
+        saved_name = self._get(seat_id)
+        if saved_name is None:
+            raise ValueError("Seat is not reserved.")
+        if saved_name != old_name:
+            raise ValueError("Name does not match the reservation.")
+        if not new_name:
+            raise ValueError("New name is required.")
+        self._seats[seat_id] = new_name
+        return seat_id, new_name
+
     def stats(self):
         reserved = sum(1 for name in self._seats.values() if name)
         total = len(self._seats)
