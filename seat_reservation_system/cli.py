@@ -55,6 +55,15 @@ def run_cli():
                         **stats
                     )
                 )
+            elif command == "search" :
+                _require_args(command, args, 1)
+                name = args[0]    
+                found_seats = store.search(name)
+      
+                if found_seats : 
+                    print(", ".join(map(str, found_seats)))
+                else :
+                    print(f"No reservation for {name}.")  
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:
