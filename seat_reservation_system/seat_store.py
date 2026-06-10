@@ -21,6 +21,19 @@ class SeatStore:
         self._seats[seat_id] = None
         return seat_id, None
 
+    def move(self, from_seat_id, to_seat_id, name=None):
+        current = self._get(from_seat_id)
+        if current is None:
+            raise ValueError("Seat is not reserved.")
+        if name and current != name:
+            raise ValueError("Name does not match the reservation.")
+        self._get(to_seat_id)  # to_seat_id 존재 여부 확인
+        if self._seats[to_seat_id] is not None:
+            raise ValueError("Target seat is already reserved.")
+        self._seats[to_seat_id] = current
+        self._seats[from_seat_id] = None
+        return from_seat_id, to_seat_id, current
+
     def status(self, seat_id):
         return seat_id, self._get(seat_id)
 
