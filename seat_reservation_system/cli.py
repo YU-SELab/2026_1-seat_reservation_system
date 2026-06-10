@@ -1,5 +1,5 @@
 from seat_reservation_system.seat_store import SeatStore
-from seat_reservation_system.seats import SEAT_IDS
+from seat_reservation_system.seats import SEAT_IDS, grade_of, price_of
 
 HELP_TEXT = """Commands:
 list                      - List all seats
@@ -7,6 +7,7 @@ reserve <seat_id> <name>  - Reserve a seat
 cancel <seat_id> [name]   - Cancel a reservation
 status <seat_id>          - Show seat status
 stats                     - Show summary stats
+revenue                   - Show revenue from reserved seats
 help                      - Show this help
 exit                      - Exit the program"""
 
@@ -55,6 +56,13 @@ def run_cli():
                         **stats
                     )
                 )
+            elif command == "revenue":
+                revenue = store.revenue()
+                detail = ", ".join(
+                    f"{grade}: {amount:,}" for grade, amount in revenue["by_grade"].items()
+                )
+                suffix = f" ({detail})" if detail else ""
+                print(f"Revenue: {revenue['total']:,}{suffix}")
             else:
                 print("Unknown command. Type 'help' for commands.")
         except ValueError as exc:
@@ -63,7 +71,9 @@ def run_cli():
 
 def _print_seat(seat_id, name):
     label = f"reserved by {name}" if name else "available"
-    print(f"Seat {seat_id}: {label}")
+    grade = grade_of(seat_id)
+    price = price_of(seat_id)
+    print(f"Seat {seat_id} [{grade} {price:,}]: {label}")
 
 
 def _require_args(command, args, count):
