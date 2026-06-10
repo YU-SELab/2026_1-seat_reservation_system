@@ -24,6 +24,14 @@ class SeatStore:
     def status(self, seat_id):
         return seat_id, self._get(seat_id)
 
+
+    def stat(self, name):
+        for seat_id, reserved_name in self._seats.items():
+            if reserved_name == name:
+                return seat_id, reserved_name
+
+
+
     def stats(self):
         reserved = sum(1 for name in self._seats.values() if name)
         total = len(self._seats)
