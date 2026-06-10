@@ -182,6 +182,7 @@ cython_debug/
 docker-compose.yml
 Dockerfile
 .guide
+.vs
 
 
 
